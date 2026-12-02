@@ -33,10 +33,19 @@ async function readJson(req) {
 }
 function createApp({db,privateKey,allowedOrigins=[],proxyMode='direct',now=Date.now,dummyHash}) {
   if (!db || !privateKey || !dummyHash) throw Error('Missing security configuration');
+  // Garde-fou local : limité par instance, remis à zéro au redémarrage.
+  // Ce n'est pas une protection anti-DDoS distribuée.
+  const budgets=new Map();
+  function processLimit(kind, max) {
+    const time=now(); let bucket=budgets.get(kind);
+    if(!bucket || time<bucket.start || time-bucket.start>=60000) {bucket={start:time,count:0};budgets.set(kind,bucket);}
+    return ++bucket.count<=max;
+  }
   async function limit(ip, username) {
     const time = now(), windowStart = time - 15*60*1000;
-    // Clés séparées : protège contre de multiples noms de compte depuis une IP.
-    for (const key of ['ip:'+ip, 'account:'+username.toLowerCase()]) {
+    // Render: l'adresse de socket est un proxy partagé. Ne pas l'utiliser comme identité client.
+    const keys=proxyMode==='render'?['account:'+username.toLowerCase()]:['ip:'+ip,'account:'+username.toLowerCase()];
+    for (const key of keys) {
       const result = await db.execute({sql:`INSERT INTO login_limits(key,window_start,attempts) VALUES(?,?,1)
         ON CONFLICT(key) DO UPDATE SET attempts=CASE WHEN window_start < ? THEN 1 ELSE attempts+1 END,
         window_start=CASE WHEN window_start < ? THEN excluded.window_start ELSE window_start END RETURNING attempts`,args:[key,time,windowStart,windowStart]});
@@ -52,9 +61,12 @@ function createApp({db,privateKey,allowedOrigins=[],proxyMode='direct',now=Date.
       res.writeHead(204,{'access-control-allow-origin':origin,'access-control-allow-methods':'POST, OPTIONS','access-control-allow-headers':'content-type, authorization','access-control-max-age':'600',vary:'Origin'}); return res.end();
     }
     if(req.method==='GET' && req.url==='/health') return json(res,200,{ok:true},origin,allowedOrigins);
-    const ip=clientIp(req,proxyMode);
-    if(!ip) return json(res,400,{error:'Adresse IP indisponible'},origin,allowedOrigins);
+    const ip=proxyMode==='render'?null:clientIp(req,proxyMode);
+    if(proxyMode!=='render' && !ip) return json(res,400,{error:'Adresse IP indisponible'},origin,allowedOrigins);
     if(req.method!=='POST' || !['/challenge','/login','/verify','/logout'].includes(req.url)) return json(res,404,{error:'Introuvable'},origin,allowedOrigins);
+    // Garde-fou grossier par instance, peut limiter tous les clients en surcharge.
+    const bucket=req.url==='/challenge'?'challenge':req.url==='/login'?'login':'session';
+    if(!processLimit(bucket,bucket==='challenge'?120:bucket==='login'?60:240)) return json(res,429,{error:'Service temporairement saturé'},origin,allowedOrigins);
     try {
       if(req.url==='/challenge') {
         const challenge=issueToken(), timestamp=now();
@@ -106,7 +118,7 @@ function createApp({db,privateKey,allowedOrigins=[],proxyMode='direct',now=Date.
 async function main() {
   const { TURSO_DATABASE_URL, TURSO_AUTH_TOKEN, AUTH_PRIVATE_KEY, AUTH_ALLOWED_ORIGINS='', AUTH_PROXY_MODE='direct' }=process.env;
   if(!TURSO_DATABASE_URL || !TURSO_AUTH_TOKEN || !AUTH_PRIVATE_KEY) throw Error('Turso and signing configuration required');
-  if(!['direct','cloud-run'].includes(AUTH_PROXY_MODE)) throw Error('Invalid proxy mode');
+  if(!['direct','cloud-run','render'].includes(AUTH_PROXY_MODE)) throw Error('Invalid proxy mode');
   const privateKey=createPrivateKey(AUTH_PRIVATE_KEY.replace(/\\n/g,'\n'));
   if(privateKey.asymmetricKeyType!=='ed25519') throw Error('Ed25519 key required');
   const db=createClient({url:TURSO_DATABASE_URL,authToken:TURSO_AUTH_TOKEN});
