@@ -14,6 +14,18 @@ function clientIp(req, mode) {
   if (!net.isIP(ip)) return null;
   try { return net.isIP(ip) === 6 ? new URL(`http://[${ip}]/`).hostname.slice(1,-1) : ip; } catch { return null; }
 }
+// Render peut conserver les retours à la ligne, les encoder en \n ou les aplatir.
+function parseSigningKey(value) {
+  if(typeof value!=='string' || value.length>4096) throw Error('AUTH_PRIVATE_KEY invalide : clé privée Ed25519 PEM attendue.');
+  const normalized=value.trim().replace(/\\r\\n|\\n|\\r/g, '\n').trim();
+  const match=normalized.match(/^-----BEGIN PRIVATE KEY-----\s*([A-Za-z0-9+/=\s]+?)\s*-----END PRIVATE KEY-----$/);
+  if(!match) throw Error('AUTH_PRIVATE_KEY invalide : clé privée Ed25519 PEM attendue.');
+  const data=match[1].replace(/\s/g,'');
+  if(!/^[A-Za-z0-9+/]+={0,2}$/.test(data)||data.length%4!==0) throw Error('AUTH_PRIVATE_KEY invalide : contenu PEM malformé.');
+  let key;try {key=createPrivateKey({key:Buffer.from(data,'base64'),format:'der',type:'pkcs8'});}catch {throw Error('AUTH_PRIVATE_KEY invalide : impossible de lire la clé privée.');}
+  if(key.asymmetricKeyType!=='ed25519') throw Error('AUTH_PRIVATE_KEY invalide : clé Ed25519 requise.');
+  return key;
+}
 function encode(payload) { return Buffer.from(JSON.stringify(payload)).toString('base64url'); }
 function lease(privateKey, userId, expiresAt, now = Date.now()) {
   const header = encode({alg:'EdDSA',typ:'JWT'});
@@ -119,12 +131,11 @@ async function main() {
   const { TURSO_DATABASE_URL, TURSO_AUTH_TOKEN, AUTH_PRIVATE_KEY, AUTH_ALLOWED_ORIGINS='', AUTH_PROXY_MODE='direct' }=process.env;
   if(!TURSO_DATABASE_URL || !TURSO_AUTH_TOKEN || !AUTH_PRIVATE_KEY) throw Error('Turso and signing configuration required');
   if(!['direct','cloud-run','render'].includes(AUTH_PROXY_MODE)) throw Error('Invalid proxy mode');
-  const privateKey=createPrivateKey(AUTH_PRIVATE_KEY.replace(/\\n/g,'\n'));
-  if(privateKey.asymmetricKeyType!=='ed25519') throw Error('Ed25519 key required');
+  const privateKey=parseSigningKey(AUTH_PRIVATE_KEY);
   const db=createClient({url:TURSO_DATABASE_URL,authToken:TURSO_AUTH_TOKEN});
   const dummyHash=await hashPassword(randomUUID()+randomUUID());
   const handler=createApp({db,privateKey,allowedOrigins:AUTH_ALLOWED_ORIGINS.split(',').map(x=>x.trim()).filter(Boolean),proxyMode:AUTH_PROXY_MODE,dummyHash});
   http.createServer(handler).listen(Number(process.env.PORT||8080),'0.0.0.0',()=>console.log('Authentication service listening'));
 }
 if(require.main===module) main().catch(e=>{console.error(e.message);process.exit(1)});
-module.exports={createApp,clientIp,lease,DAY,SESSION,OFFLINE};
+module.exports={createApp,clientIp,parseSigningKey,lease,DAY,SESSION,OFFLINE};
