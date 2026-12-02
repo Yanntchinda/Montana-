@@ -90,7 +90,12 @@ if (gotSingleInstanceLock) {
 
   app.whenReady().then(() => {
     let config = null;
-    try { config = JSON.parse(fs.readFileSync(path.join(app.getPath('userData'), 'auth-config.json'), 'utf8')); } catch (_) {}
+    const customConfig = path.join(app.getPath('userData'), 'auth-config.json');
+    try {
+      // Une configuration personnelle n'est jamais ignorée si elle est invalide.
+      const source = fs.existsSync(customConfig) ? customConfig : path.join(__dirname, 'auth-config.default.json');
+      config = JSON.parse(fs.readFileSync(source, 'utf8'));
+    } catch (_) {}
     const auth = createAuth({config, safeStorage, storePath: path.join(app.getPath('userData'), 'auth-session.bin'), onRevoked: message => BrowserWindow.getAllWindows().forEach(window => window.webContents.send('auth:closed', message))});
     const senderOk = event => { try { return path.resolve(fileURLToPath(event.senderFrame.url)) === path.resolve(__dirname, '..', 'index.html'); } catch (_) { return false; } };
     ipcMain.handle('auth:status', event => senderOk(event) ? auth.status() : {ok:false,error:'Accès refusé.'});
