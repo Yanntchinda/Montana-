@@ -1,0 +1,10 @@
+# Les secrets et fichiers de données restent uniquement sur la machine administrateur.
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.db
+*.sqlite
+*.sqlite3

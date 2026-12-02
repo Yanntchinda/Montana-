@@ -36,6 +36,8 @@ html[data-theme="dark"]{
   --shadow:0 1px 2px rgba(0,0,0,.4), 0 16px 34px -18px rgba(0,0,0,.8);
   --shadow-sm:0 1px 2px rgba(0,0,0,.35);
 }
+/* Les accents de la palette restent lisibles en clair comme en sombre. */
+html{--accent-ui:#f59e0b;--accent-pale:#fcd34d;--accent-deep:#b45309;--accent-on:#241c02}
 *,*::before,*::after{box-sizing:border-box}
 html,body{margin:0;padding:0}
 body{
@@ -63,7 +65,7 @@ html[data-theme="light"] .sidebar{box-shadow:6px 0 24px -18px rgba(15,23,42,.5)}
 .brand{display:flex;align-items:center;gap:11px;padding:4px 8px 14px;border-bottom:1px solid rgba(148,163,184,.16)}
 .brand-ico{
   width:40px;height:40px;flex:0 0 40px;border-radius:12px;display:grid;place-items:center;
-  background:linear-gradient(140deg,#fbbf24,#d97706);color:#1e1b04;font-size:17px;
+  background:linear-gradient(140deg,var(--accent-pale),var(--accent-ui));color:var(--accent-on);font-size:17px;
   box-shadow:0 6px 16px -6px rgba(245,158,11,.85)
 }
 .brand-txt strong{display:block;color:#fff;font-size:14.5px;font-weight:700;letter-spacing:-.01em}
@@ -83,11 +85,11 @@ html[data-theme="light"] .sidebar{box-shadow:6px 0 24px -18px rgba(15,23,42,.5)}
 .nav-item .ni-txt b{display:block;font-weight:600;color:#dbe6f7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .nav-item .ni-val{display:block;font-family:var(--mono);font-size:10.5px;color:#7f96ba;margin-top:1px}
 .nav-item:hover{background:rgba(148,163,184,.11)}
-.nav-item.active{background:rgba(245,158,11,.15);border-color:rgba(245,158,11,.42)}
-.nav-item.active i.ni{color:#fbbf24}
+.nav-item.active{background:color-mix(in srgb,var(--accent-ui) 18%,transparent);border-color:color-mix(in srgb,var(--accent-ui) 50%,transparent)}
+.nav-item.active i.ni{color:var(--accent-pale)}
 .nav-item.active .ni-txt b{color:#fff}
-.nav-item.active .ni-val{color:#fcd34d}
-.nav-item.active::before{content:"";position:absolute;left:-14px;top:9px;bottom:9px;width:3px;border-radius:0 3px 3px 0;background:#fbbf24}
+.nav-item.active .ni-val{color:var(--accent-pale)}
+.nav-item.active::before{content:"";position:absolute;left:-14px;top:9px;bottom:9px;width:3px;border-radius:0 3px 3px 0;background:var(--accent-ui)}
 .nav-item.off{opacity:.45}
 .nav-item.off .ni-txt b{text-decoration:line-through;text-decoration-thickness:1px}
 .nav-item .badge-count{
@@ -103,7 +105,7 @@ html[data-theme="light"] .sidebar{box-shadow:6px 0 24px -18px rgba(15,23,42,.5)}
   font-size:12.5px;font-weight:700;letter-spacing:.02em;transition:.16s;user-select:none
 }
 .nav-group-head:hover{background:rgba(148,163,184,.16)}
-.nav-group-head>i:first-child{width:18px;text-align:center;font-size:13px;color:#fbbf24;flex:0 0 18px}
+.nav-group-head>i:first-child{width:18px;text-align:center;font-size:13px;color:var(--accent-pale);flex:0 0 18px}
 .nav-group-head>span:not(.nav-group-count){flex:0 0 auto;min-width:auto;white-space:nowrap}
 .nav-group-head>.nav-group-count{font-family:var(--mono);font-size:10px;padding:1px 7px;border-radius:99px;background:rgba(148,163,184,.2);color:#c8d6ec;flex:0 0 auto;min-width:auto}
 .nav-group-chev{font-size:10px;color:#7f96ba;transition:transform .18s;flex:0 0 auto}
@@ -119,17 +121,17 @@ html[data-theme="light"] .sidebar{box-shadow:6px 0 24px -18px rgba(15,23,42,.5)}
 .nav-del-etage:hover{background:rgba(248,113,113,.25);color:#fff}
 .nav-add-etage{
   display:flex;align-items:center;gap:9px;width:100%;padding:8px 11px;margin:4px 0;
-  border:1px dashed rgba(245,158,11,.5);border-radius:11px;background:rgba(245,158,11,.08);
-  color:#fcd34d;cursor:pointer;font-size:12.5px;font-weight:600;transition:.16s
+  border:1px dashed color-mix(in srgb,var(--accent-ui) 60%,transparent);border-radius:11px;background:color-mix(in srgb,var(--accent-ui) 12%,transparent);
+  color:var(--accent-pale);cursor:pointer;font-size:12.5px;font-weight:600;transition:.16s
 }
-.nav-add-etage:hover{background:rgba(245,158,11,.18);color:#fff}
+.nav-add-etage:hover{background:color-mix(in srgb,var(--accent-ui) 22%,transparent);color:#fff}
 /* mini interrupteur "inclus au devis" */
 .sw{position:relative;display:inline-block;width:30px;height:17px;flex:0 0 30px}
 .sw input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:2}
 .sw .track{position:absolute;inset:0;border-radius:99px;background:rgba(148,163,184,.28);transition:.18s;pointer-events:none}
 .sw .track::after{content:"";position:absolute;top:2px;left:2px;width:13px;height:13px;border-radius:50%;background:#e7edf8;transition:.18s;box-shadow:0 1px 3px rgba(0,0,0,.4)}
-.sw input:checked + .track{background:#f59e0b}
-.sw input:checked + .track::after{transform:translateX(13px);background:#1c1503}
+.sw input:checked + .track{background:var(--accent-ui)}
+.sw input:checked + .track::after{transform:translateX(13px);background:var(--accent-on)}
 .sw input:focus-visible + .track{outline:2px solid #fbbf24;outline-offset:2px}
 
 .save-state{display:flex;align-items:center;gap:7px;font-size:11px;color:var(--muted);padding:0 4px}
@@ -142,11 +144,30 @@ html[data-theme="light"] .sidebar{box-shadow:6px 0 24px -18px rgba(15,23,42,.5)}
   padding:13px 26px;background:color-mix(in srgb,var(--surface) 88%,transparent);
   backdrop-filter:blur(10px);border-bottom:1px solid var(--border)
 }
-.burger{display:none;width:38px;height:38px;border-radius:10px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);cursor:pointer;font-size:15px}
+.barre-navigation{display:none}
+.burger{display:none;align-items:center;gap:8px;min-height:38px;padding:0 13px;border-radius:10px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);cursor:pointer;font-size:13px;font-weight:600}
+.burger:focus-visible{outline:2px solid var(--brand-2);outline-offset:2px}
 .top-title{min-width:0;flex:1}
 .top-title h2{font-size:16.5px}
 .top-title p{font-size:12px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.barre-outils-projet{display:flex;align-items:center;flex-wrap:wrap;gap:8px;flex:0 0 100%;min-width:0}
+.barre-outils-projet{display:flex;align-items:center;flex-wrap:wrap;gap:8px;min-width:0;padding:12px 26px;background:var(--surface);border-bottom:1px solid var(--border)}
+ .menu-projet{position:relative}
+.menu-projet summary{list-style:none;user-select:none;min-height:36px}
+.menu-projet summary::-webkit-details-marker{display:none}
+.menu-projet summary:focus-visible,.menu-projet button:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.menu-projet[open] summary{border-color:var(--brand-2);color:var(--brand)}
+.menu-projet-panneau{position:absolute;top:calc(100% + 5px);left:0;z-index:34;width:max-content;min-width:220px;max-width:min(310px,calc(100vw - 28px));padding:6px;border:1px solid var(--border-strong);border-radius:11px;background:var(--surface);box-shadow:var(--shadow)}
+.menu-projet-panneau button{display:flex;align-items:center;gap:9px;width:100%;padding:10px;border:0;border-radius:7px;background:transparent;text-align:left;color:var(--text);font:inherit;font-size:12.5px;cursor:pointer;white-space:normal}
+.menu-projet-panneau button:hover{background:var(--surface-2);color:var(--brand)}
+.menu-projet-panneau button i,.menu-projet-panneau button span.icone-theme{width:16px;text-align:center;flex:none}
+.menu-projet-panneau button.danger{color:var(--danger)}
+.option-choix{padding:8px 10px;display:grid;gap:5px}
+.option-choix label{font-size:11px;font-weight:700;color:var(--muted)}
+.option-choix select{width:100%;min-width:0}
+.menu-projet.options-menu .menu-projet-panneau{min-width:245px;max-height:min(70vh,520px);overflow-y:auto}
+
+.menu-aide .menu-projet-panneau{width:280px;padding:14px;line-height:1.55;color:var(--muted);font-size:12px}
+.menu-aide .menu-projet-panneau p+p{margin-top:8px}
 .barre-outils-projet .save-state{margin-left:auto}
 @media(max-width:560px){.barre-outils-projet .save-state{margin-left:0;width:100%}}
 
@@ -160,8 +181,8 @@ html[data-theme="light"] .sidebar{box-shadow:6px 0 24px -18px rgba(15,23,42,.5)}
 }
 .btn:hover{border-color:var(--brand-2);color:var(--brand);transform:translateY(-1px)}
 .btn:active{transform:translateY(0)}
-.btn-primary{background:linear-gradient(140deg,#fbbf24,#ea9a06);border-color:#d98e04;color:#241c02;box-shadow:0 6px 16px -8px rgba(217,142,4,.9)}
-.btn-primary:hover{background:linear-gradient(140deg,#fcd34d,#f5a517);color:#241c02;border-color:#c8810a}
+.btn-primary{background:linear-gradient(140deg,var(--accent-ui),var(--accent-deep));border-color:var(--accent-deep);color:var(--accent-on);box-shadow:0 6px 16px -8px color-mix(in srgb,var(--accent-ui) 75%,transparent)}
+.btn-primary:hover{background:var(--accent-deep);color:var(--accent-on);border-color:var(--accent-deep)}
 .btn-ghost{background:transparent;border-color:transparent;box-shadow:none;color:var(--muted)}
 .btn-ghost:hover{background:var(--surface-3);color:var(--text);border-color:transparent}
 .btn-sm{padding:6px 10px;font-size:11.5px;border-radius:8px}
@@ -188,7 +209,7 @@ html[data-theme="light"] .sidebar{box-shadow:6px 0 24px -18px rgba(15,23,42,.5)}
 .incl:hover{border-color:var(--brand-2)}
 .incl .sw{width:28px;height:16px;flex-basis:28px}
 .incl .sw .track::after{width:12px;height:12px;background:var(--surface)}
-.incl .sw input:checked + .track::after{transform:translateX(12px);background:#241c02}
+.incl .sw input:checked + .track::after{transform:translateX(12px);background:var(--accent-on)}
 
 /* champs */
 .field label{display:block;font-size:10.8px;font-weight:600;color:var(--muted);margin-bottom:5px;text-transform:uppercase;letter-spacing:.06em}
@@ -197,7 +218,7 @@ html[data-theme="light"] .sidebar{box-shadow:6px 0 24px -18px rgba(15,23,42,.5)}
   background:var(--surface-2);color:var(--brand);font-family:var(--mono);font-size:13.4px;font-weight:600;transition:.15s
 }
 .inp:hover{border-color:var(--faint)}
-.inp:focus{outline:none;border-color:var(--brand-2);background:var(--surface);box-shadow:0 0 0 3px rgba(245,158,11,.16)}
+.inp:focus{outline:none;border-color:var(--brand-2);background:var(--surface);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent-ui) 20%,transparent)}
 .inp-txt{color:var(--text);font-family:'Inter',sans-serif;font-weight:500}
 .inp::placeholder{color:var(--faint);font-weight:400}
 select.inp{cursor:pointer;appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
@@ -484,9 +505,11 @@ tr.dv-sec td.code-sec{text-align:center;width:56px}
   .sidebar{position:fixed;left:0;top:0;bottom:0;height:100dvh;transform:translateX(-102%);transition:transform .24s ease}
   body.nav-open .sidebar{transform:none}
   body.nav-open .scrim{display:block}
-  .burger{display:grid;place-items:center}
+  .barre-navigation{display:flex;align-items:center;padding:10px 14px;background:var(--surface);border-bottom:1px solid var(--border)}
+  .burger{display:inline-flex}
   .content{padding:16px 14px 34px}
   .topbar{padding:11px 14px}
+  .barre-outils-projet{padding:10px 14px}
 }
 @media (max-width:560px){
   .signatures{grid-template-columns:1fr}
@@ -552,6 +575,7 @@ html[data-theme="dark"] .login-head h1{color:#e8eefb}
 .login-head p{font-size:13px;color:#64748b;margin:0}
 html[data-theme="dark"] .login-head p{color:#93a4c0}
 .login-body{padding:10px 30px 26px;display:flex;flex-direction:column;gap:14px}
+#auth-form[hidden],#infos-chantier[hidden],#acces-accueil[hidden],#btn-deconnexion[hidden]{display:none !important}
 .login-field{position:relative}
 .login-field label{position:absolute;left:14px;top:11px;font-size:12px;color:#64748b;pointer-events:none;
   transition:.2s;transform-origin:0 0;font-weight:500}
@@ -567,11 +591,11 @@ html[data-theme="dark"] .login-field input{background:#0b1424;border-color:#2b3d
 }
 .login-actions{padding:0 30px 26px;display:flex;flex-direction:column;gap:10px}
 .btn-login{
-  width:100%;padding:13px;border-radius:11px;border:none;background:linear-gradient(140deg,#fbbf24,#ea9a06);
-  color:#241c02;font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 10px 24px -10px rgba(245,158,11,.85);
+  width:100%;padding:13px;border-radius:11px;border:none;background:linear-gradient(140deg,var(--accent-ui),var(--accent-deep));
+  color:var(--accent-on);font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 10px 24px -10px rgba(245,158,11,.85);
   transition:.18s;letter-spacing:.02em
 }
-.btn-login:hover{background:linear-gradient(140deg,#fcd34d,#f5a517);transform:translateY(-2px)}
+.btn-login:hover{background:var(--accent-deep);transform:translateY(-2px)}
 .btn-login:active{transform:translateY(0)}
 .btn-secondary{
   width:100%;padding:11px;border-radius:11px;border:1px solid #cbd5e1;background:#fff;color:#475569;
@@ -602,7 +626,7 @@ html[data-theme="dark"] .accueil-hint{color:#c8d6ec}
 }
 
 
-body.sans-projet .sidebar,body.sans-projet .barre-outils-projet,body.sans-projet .burger{display:none !important}
+body.sans-projet .sidebar,body.sans-projet .barre-outils-projet,body.sans-projet .barre-navigation{display:none !important}
 /* Navigation latérale du projet */
 .sidebar .nav{flex:1 1 auto;min-height:0}
 .projet-page{width:min(900px,100%);margin:clamp(20px,5vw,70px) auto;padding:clamp(24px,4vw,44px);border-radius:18px;border:1px solid var(--border);background:var(--surface);box-shadow:var(--shadow)}
@@ -694,13 +718,19 @@ body.sans-projet .sidebar,body.sans-projet .barre-outils-projet,body.sans-projet
       <div class="login-head">
         <div class="login-ico"><i class="fa-solid fa-hard-hat"></i></div>
         <h1>GROS ŒUVRE PRO</h1>
-        <p>Identifiez votre chantier pour ouvrir le calculateur de quantitatifs</p>
+        <p id="connexion-sous-titre">Connectez-vous pour ouvrir le calculateur de quantitatifs</p>
       </div>
-      <div class="login-body">
+      <form id="auth-form" class="login-body" onsubmit="connecterUtilisateur(event)" hidden>
+        <div class="login-field"><input id="auth-identifiant" type="text" autocomplete="username" required placeholder=" "><label for="auth-identifiant">Identifiant</label></div>
+        <div class="login-field"><input id="auth-mot-de-passe" type="password" autocomplete="current-password" required placeholder=" "><label for="auth-mot-de-passe">Mot de passe</label></div>
+        <p id="auth-message" role="alert" style="color:#fecaca;margin:8px 0"></p>
+        <button class="btn-login" id="auth-connexion" type="submit">Se connecter</button>
+      </form>
+      <div id="infos-chantier" class="login-body">
         <div class="login-field"><input id="login-entreprise" type="text" placeholder=" "><label for="login-entreprise">Entreprise / Maître d'ouvrage (facultatif)</label></div>
         <div class="login-field"><input id="login-projet" type="text" placeholder=" "><label for="login-projet">Nom du chantier / projet (facultatif)</label></div>
       </div>
-      <div class="login-actions"><button class="btn-login" onclick="ouvrirAccueil()"><i class="fa-solid fa-sign-in"></i>&nbsp; Accéder à l’accueil</button></div>
+      <div class="login-actions" id="acces-accueil"><button class="btn-login" onclick="ouvrirAccueil()"><i class="fa-solid fa-sign-in"></i>&nbsp; Accéder à l’accueil</button></div>
       <div class="login-foot"><b>GROS ŒUVRE PRO</b>&nbsp;·&nbsp;Quantitatifs de construction</div>
     </div>
     <div class="login-slider-dots" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -709,7 +739,7 @@ body.sans-projet .sidebar,body.sans-projet .barre-outils-projet,body.sans-projet
   <div class="app">
 
   <!-- ==================== SIDEBAR / ONGLETS ==================== -->
-  <aside class="sidebar no-print">
+  <aside class="sidebar no-print" id="navigation-projet">
     <div class="brand">
       <div class="brand-ico"><i class="fa-solid fa-helmet-safety"></i></div>
     </div>
@@ -875,25 +905,57 @@ body.sans-projet .sidebar,body.sans-projet .barre-outils-projet,body.sans-projet
     </nav>
 
   </aside>
-  <div class="scrim" onclick="document.body.classList.remove('nav-open')"></div>
+  <div class="scrim" onclick="fermerNavigation()"></div>
 
   <!-- ==================== PRINCIPAL ==================== -->
   <div class="main">
     <div class="topbar no-print">
-      <button class="burger" onclick="document.body.classList.toggle('nav-open')"><i class="fa-solid fa-bars"></i></button>
       <div class="top-title">
         <h2 id="top-titre">Tableau de bord</h2>
         <p id="top-sub">Vue d'ensemble des quantités et du devis</p>
       </div>
-      <div class="barre-outils-projet no-print" aria-label="Commandes du projet">
-        <button class="btn btn-primary" onclick="telechargerDevis()"><i class="fa-solid fa-file-arrow-down"></i> Télécharger le devis</button>
-        <button class="btn" onclick="exporterProjet()"><i class="fa-solid fa-floppy-disk"></i> Exporter le projet</button>
-        <button class="btn" onclick="retourAccueil()"><i class="fa-solid fa-folder-open"></i> Changer de projet</button>
-        <button class="btn" onclick="aller('devis')"><i class="fa-solid fa-sliders"></i> Paramètres du devis</button>
-        <button class="btn" id="btn-theme" onclick="basculerTheme()" title="Changer le thème"><i class="fa-solid fa-moon"></i></button>
-        <button class="btn btn-danger" onclick="demanderReset()"><i class="fa-solid fa-rotate-left"></i> Réinitialiser</button>
-        <div class="save-state" id="save-state"><i class="fa-solid fa-circle-check"></i><span>Sauvegardé automatiquement</span></div>
-      </div>
+    </div>
+    <nav class="barre-outils-projet no-print" aria-label="Commandes du projet">
+      <details class="menu-projet">
+        <summary class="btn"><i class="fa-solid fa-folder"></i> Fichier <i class="fa-solid fa-chevron-down"></i></summary>
+        <div class="menu-projet-panneau">
+          <button type="button" onclick="nouveauProjet()"><i class="fa-solid fa-file-circle-plus"></i> Nouveau projet</button>
+          <button type="button" onclick="nouvelleFenetre()"><i class="fa-solid fa-window-restore"></i> Nouvelle fenêtre</button>
+          <button type="button" onclick="choisirFichierProjet()"><i class="fa-solid fa-file-import"></i> Importer un projet</button>
+          <button type="button" onclick="demanderNomProjet()"><i class="fa-solid fa-floppy-disk"></i> Enregistrer le projet</button>
+          <button type="button" onclick="retourAccueil()"><i class="fa-solid fa-house"></i> Accueil des projets</button>
+          <button type="button" onclick="telechargerDevis()"><i class="fa-solid fa-file-arrow-down"></i> Télécharger le devis</button>
+          <button type="button" onclick="exporterProjet()"><i class="fa-solid fa-floppy-disk"></i> Exporter le projet</button>
+        </div>
+      </details>
+      <details class="menu-projet">
+        <summary class="btn"><i class="fa-solid fa-sliders"></i> Paramètres du devis <i class="fa-solid fa-chevron-down"></i></summary>
+        <div class="menu-projet-panneau">
+          <button type="button" onclick="aller('devis')"><i class="fa-solid fa-file-invoice"></i> Ouvrir les paramètres du devis</button>
+        </div>
+      </details>
+      <details class="menu-projet options-menu">
+        <summary class="btn"><i class="fa-solid fa-gear"></i> Options <i class="fa-solid fa-chevron-down"></i></summary>
+        <div class="menu-projet-panneau">
+          <div class="option-choix"><label for="langue-app">Langue</label><select class="inp" id="langue-app" onchange="changerLangue(this.value)"><option value="fr">Français</option><option value="en">Anglais</option></select></div>
+          <div class="option-choix"><label for="palette-app">Palette de couleurs</label><select class="inp" id="palette-app" onchange="changerPalette(this.value)"><option value="ambre">Ambre</option><option value="bleu">Bleu</option><option value="ocean">Océan</option><option value="emeraude">Émeraude</option><option value="foret">Forêt</option><option value="violet">Violet</option><option value="rose">Rose</option><option value="corail">Corail</option><option value="ardoise">Ardoise</option></select></div>
+          <button type="button" onclick="basculerTheme()"><span class="icone-theme" id="btn-theme"><i class="fa-solid fa-moon"></i></span> Changer le thème</button>
+          <button type="button" id="btn-deconnexion" hidden onclick="deconnecterUtilisateur()"><i class="fa-solid fa-right-from-bracket"></i> Se déconnecter</button>
+          <button type="button" class="danger" onclick="demanderReset()"><i class="fa-solid fa-rotate-left"></i> Réinitialiser</button>
+        </div>
+      </details>
+      <details class="menu-projet menu-aide">
+        <summary class="btn"><i class="fa-solid fa-circle-question"></i> Aide <i class="fa-solid fa-chevron-down"></i></summary>
+        <div class="menu-projet-panneau">
+          <p><b>Utilisation :</b> choisissez un module dans le menu de navigation, saisissez ses données puis validez-le pour alimenter le devis.</p>
+          <p><b>Projet :</b> les projets sont enregistrés sur cet appareil. Utilisez Fichier → Enregistrer le projet pour choisir son nom et Exporter le projet pour conserver une copie indépendante.</p>
+          <p><b>Devis :</b> réglez les prix dans les paramètres du devis, puis téléchargez-le depuis le menu Fichier.</p>
+        </div>
+      </details>
+      <div class="save-state" id="save-state" role="status"><i class="fa-solid fa-circle-check"></i><span>Sauvegardé automatiquement</span></div>
+    </nav>
+    <div class="barre-navigation no-print">
+      <button class="burger" type="button" aria-label="Ouvrir le menu de navigation" aria-controls="navigation-projet" aria-expanded="false" onclick="basculerNavigation()"><i class="fa-solid fa-bars" aria-hidden="true"></i><span>Pilotage</span></button>
     </div>
 
     <div class="content">
@@ -910,8 +972,8 @@ body.sans-projet .sidebar,body.sans-projet .barre-outils-projet,body.sans-projet
             <button class="accueil-action" id="btn-export-accueil" onclick="exporterDepuisAccueil()"><i class="fa-solid fa-file-arrow-down"></i><span><b>Exporter le projet enregistré</b><small>Conserver ou transférer votre projet</small></span></button>
           </div>
           <p class="accueil-retour" id="accueil-retour" role="status" aria-live="polite"></p>
-          <p class="accueil-hint">Les 10 derniers projets sont conservés sur cet appareil. Exportez vos projets pour en garder une copie indépendante.</p>
-          <div class="recents"><h2>Projets récents</h2><div class="recents-list" id="liste-projets-recents"></div></div>
+          <p class="accueil-hint">Les projets enregistrés sont conservés sur cet appareil, dans ce navigateur. Exportez vos projets pour en garder une copie indépendante.</p>
+          <div class="recents"><h2>Projets enregistrés</h2><div class="recents-list" id="liste-projets-recents"></div></div>
         </div>
       </section>
 
@@ -1975,6 +2037,12 @@ body.sans-projet .sidebar,body.sans-projet .barre-outils-projet,body.sans-projet
 </div>
 
 <!-- modale de confirmation -->
+<div class="modal-bg" id="modal-nom-projet" role="dialog" aria-modal="true" aria-labelledby="titre-nom-projet">
+  <div class="modal"><header><i class="fa-solid fa-floppy-disk"></i><b id="titre-nom-projet">Enregistrer le projet</b></header>
+    <div class="m-body"><label for="nom-projet-enregistrement">Nom du projet</label><input class="inp" id="nom-projet-enregistrement" type="text" maxlength="160" autocomplete="off" onkeydown="if(event.key==='Enter'){event.preventDefault();enregistrerNomProjet()}else if(event.key==='Escape'){fermerNomProjet()}"><p>Le projet sera conservé sur cet appareil dans l’application. Exportez-le pour disposer d’une copie indépendante.</p></div>
+    <footer><button class="btn" onclick="fermerNomProjet()">Annuler</button><button class="btn btn-primary" onclick="enregistrerNomProjet()">Enregistrer</button></footer>
+  </div>
+</div>
 <div class="modal-bg" id="modal-reset">
   <div class="modal">
     <header><i class="fa-solid fa-triangle-exclamation"></i><b>Réinitialiser le projet ?</b></header>
@@ -2026,6 +2094,40 @@ const ONGLETS = {
   maindoeuvre:{ titre: 'Mains d’œuvre', sub: 'Désignation, quantités, prix unitaires et montants' },
   devis:     { titre: 'Devis quantitatif', sub: 'Document livrable, imprimable en A4' }
 };
+function basculerNavigation() {
+  const ouverte = document.body.classList.toggle('nav-open');
+  const bouton = document.querySelector('.burger');
+  bouton.setAttribute('aria-expanded', String(ouverte));
+  bouton.setAttribute('aria-label', ouverte ? 'Fermer le menu de navigation' : 'Ouvrir le menu de navigation');
+}
+function fermerNavigation() {
+  document.body.classList.remove('nav-open');
+  const bouton = document.querySelector('.burger');
+  bouton.setAttribute('aria-expanded', 'false');
+  bouton.setAttribute('aria-label', 'Ouvrir le menu de navigation');
+}
+// Les menus se ferment après une commande, un clic extérieur ou Échap.
+document.querySelectorAll('.menu-projet').forEach(menu => {
+  menu.addEventListener('toggle', () => {
+    if (menu.open) {
+      document.querySelectorAll('.menu-projet').forEach(autre => { if (autre !== menu) autre.open = false; });
+      const panneau = menu.querySelector('.menu-projet-panneau');
+      panneau.style.left = '0px';
+      const rect = panneau.getBoundingClientRect();
+      const decalage = Math.min(0, window.innerWidth - 14 - rect.right) + Math.max(0, 14 - rect.left);
+      panneau.style.left = decalage + 'px';
+    }
+  });
+  menu.addEventListener('click', event => { if (event.target.closest('.menu-projet-panneau button')) menu.open = false; });
+});
+document.addEventListener('click', event => {
+  if (!event.target.closest('.menu-projet')) document.querySelectorAll('.menu-projet').forEach(menu => { menu.open = false; });
+});
+document.addEventListener('keydown', event => {
+  if (event.key !== 'Escape') return;
+  const ouvert = document.querySelector('.menu-projet[open]');
+  if (ouvert) { ouvert.open = false; ouvert.querySelector('summary').focus(); }
+});
 let ongletActif = 'dashboard';
 
 function aller(tab, opts = {}) {
@@ -2045,7 +2147,7 @@ function aller(tab, opts = {}) {
   $('top-titre').textContent = ONGLETS[tab].titre;
   $('top-sub').textContent = ONGLETS[tab].sub;
 
-  document.body.classList.remove('nav-open');
+  fermerNavigation();
   if (tab !== 'dashboard') { etagesOuverts = {}; appliquerBlocs(); }
   if (history.replaceState) history.replaceState(null, '', '#' + tab);
   window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -5378,20 +5480,871 @@ function updateDashboard() {
 /* ============================================================
    THÈME
    ============================================================ */
+// Interface preferences are device-local and never modify project data.
+const TRADUCTIONS = {
+  "Fichier": "File",
+  "Nouveau projet": "New project",
+  "Nouvelle fenêtre": "New window",
+  "Importer un projet": "Import project",
+  "Enregistrer le projet": "Save project",
+  "Accueil des projets": "Project home",
+  "Télécharger le devis": "Download estimate",
+  "Télécharger le devis (PDF)": "Download estimate (PDF)",
+  "Exporter le projet": "Export project",
+  "Exporter le projet enregistré": "Export saved project",
+  "Paramètres du devis": "Estimate settings",
+  "Ouvrir les paramètres du devis": "Open estimate settings",
+  "Options": "Options",
+  "Changer le thème": "Toggle light / dark mode",
+  "Réinitialiser": "Reset",
+  "Aide": "Help",
+  "Langue": "Language",
+  "Palette de couleurs": "Color palette",
+  "Français": "French",
+  "Anglais": "English",
+  "Sauvegardé automatiquement": "Saved automatically",
+  "Modifications en cours…": "Changes pending…",
+  "Utilisation :": "How to use:",
+  "Projet :": "Project:",
+  "Devis :": "Estimate:",
+  "choisissez un module dans le menu de navigation, saisissez ses données puis validez-le pour alimenter le devis.": "choose a module from the navigation menu, enter its data, then validate it to update the estimate.",
+  "les projets sont enregistrés sur cet appareil. Utilisez Fichier → Enregistrer le projet pour choisir son nom et Exporter le projet pour conserver une copie indépendante.": "projects are saved on this device. Use File → Save project to name it and Export project to keep a separate backup.",
+  "réglez les prix dans les paramètres du devis, puis téléchargez-le depuis le menu Fichier.": "set prices in estimate settings, then download it from the File menu.",
+  "Tableau de bord": "Dashboard",
+  "Vue d'ensemble des quantités et du devis": "Overview of quantities and estimate",
+  "Gestion des projets": "Project management",
+  "ESPACE DE TRAVAIL": "WORKSPACE",
+  "Choisissez un module dans la barre de navigation pour commencer.": "Choose a module from the navigation menu to get started.",
+  "Choisissez une action pour commencer.": "Choose an action to get started.",
+  "Créer un nouveau chantier": "Create a new construction project",
+  "Continuer le projet enregistré": "Continue saved project",
+  "Reprendre votre travail": "Resume your work",
+  "Ouvrir un fichier projet": "Open a project file",
+  "Importer un projet depuis un fichier": "Import a project from a file",
+  "Conserver ou transférer votre projet": "Keep or transfer your project",
+  "Projets enregistrés": "Saved projects",
+  "Aucun projet enregistré.": "No saved projects.",
+  "Les projets enregistrés sont conservés sur cet appareil, dans ce navigateur. Exportez vos projets pour en garder une copie indépendante.": "Saved projects are stored on this device, in this browser. Export projects to keep a separate backup.",
+  "Accéder à l’accueil": "Go to home",
+  "Identifiez votre chantier pour ouvrir le calculateur de quantitatifs": "Identify your project to open the quantity calculator",
+  "Entreprise / Maître d'ouvrage (facultatif)": "Company / client (optional)",
+  "Nom du chantier / projet (facultatif)": "Construction site / project name (optional)",
+  "Gros œuvre · Maçonnerie · Béton armé": "Structural works · Masonry · Reinforced concrete",
+  "Pilotage": "Overview",
+  "Blocs du bâtiment": "Building sections",
+  "Fondation": "Foundation",
+  "RDC": "Ground floor",
+  "Étage 1": "Floor 1",
+  "Autres modules": "Other modules",
+  "Livraison": "Delivery",
+  "Ajouter un étage": "Add a floor",
+  "Mains d’œuvre": "Labour",
+  "Main-d’œuvre": "Labour",
+  "Toiture": "Roof",
+  "Calcul toiture": "Roof calculation",
+  "Calcul de toiture": "Roof calculation",
+  "Dalle pleine": "Solid slab",
+  "Dalle corps creux": "Hollow-block slab",
+  "Dalle à corps creux": "Hollow-block slab",
+  "Murs & parpaings": "Walls & blocks",
+  "Murs & nombre de parpaings": "Walls & block quantity",
+  "Poutres": "Beams",
+  "Poteaux": "Columns",
+  "Amorce": "Starter columns",
+  "Longrines": "Grade beams",
+  "Semelles": "Footings",
+  "Chenage": "Ring beams",
+  "Escalier": "Stairs",
+  "Crépissage": "Plastering",
+  "Devis quantitatif": "Quantity estimate",
+  "Inclus au devis": "Included in estimate",
+  "Inclure dans le devis": "Include in estimate",
+  "Ouvrir le menu de navigation": "Open navigation menu",
+  "Fermer le menu de navigation": "Close navigation menu",
+  "Commandes du projet": "Project commands",
+  "Ajouter un panneau": "Add a panel",
+  "Ajouter une dalle": "Add a slab",
+  "Ajouter un mur": "Add a wall",
+  "Ajouter une porte": "Add a door",
+  "Ajouter une fenêtre": "Add a window",
+  "Ajouter un poteau": "Add a column",
+  "Ajouter une amorce": "Add a starter column",
+  "Ajouter une poutre": "Add a beam",
+  "Ajouter un chenage": "Add a ring beam",
+  "Ajouter une longrine": "Add a grade beam",
+  "Ajouter une semelle": "Add a footing",
+  "Ajouter un palier": "Add a landing",
+  "Ajouter un volet": "Add a flight",
+  "Ajouter une ligne": "Add a line",
+  "Ajouter un chapeau": "Add a top bar",
+  "Supprimer": "Delete",
+  "Vider": "Clear",
+  "Annuler": "Cancel",
+  "Enregistrer": "Save",
+  "Nom du projet": "Project name",
+  "Le projet sera conservé sur cet appareil dans l’application. Exportez-le pour disposer d’une copie indépendante.": "The project will be stored on this device in the application. Export it to keep a separate backup.",
+  "Réinitialiser le projet ?": "Reset the project?",
+  "Tout effacer et repartir à zéro": "Erase everything and start over",
+  "Valider et enregistrer dans le devis": "Validate and add to estimate",
+  "Valider le ciment et le sable": "Validate cement and sand",
+  "Voir le devis": "View estimate",
+  "Retirer du devis": "Remove from estimate",
+  "Validé": "Validated",
+  "À revalider": "Needs revalidation",
+  "Non validé": "Not validated",
+  "validé": "validated",
+  "à revalider": "needs revalidation",
+  "non validé": "not validated",
+  "Hypothèses de calcul": "Calculation assumptions",
+  "Dimensions du mur": "Wall dimensions",
+  "Dimensions du poteau": "Column dimensions",
+  "Dimensions de l’amorce": "Starter column dimensions",
+  "Dimensions du parpaing (face posée)": "Block dimensions (laid face)",
+  "Données de base": "Basic data",
+  "Désignation": "Description",
+  "Forme": "Shape",
+  "Longueur (m)": "Length (m)",
+  "Largeur (m)": "Width (m)",
+  "Hauteur (m)": "Height (m)",
+  "Épaisseur (m)": "Thickness (m)",
+  "Épaisseur (cm)": "Thickness (cm)",
+  "Longueur (cm)": "Length (cm)",
+  "Hauteur (cm)": "Height (cm)",
+  "Enrobage (cm)": "Cover (cm)",
+  "Diamètre (mm)": "Diameter (mm)",
+  "Espacement (cm)": "Spacing (cm)",
+  "Quantité": "Quantity",
+  "Nombre": "Number",
+  "Unité": "Unit",
+  "Prix unitaire": "Unit price",
+  "Prix total": "Total price",
+  "Montant": "Amount",
+  "Code": "Code",
+  "Date": "Date",
+  "Entreprise": "Company",
+  "Projet": "Project",
+  "Projet sans nom": "Untitled project",
+  "Référence": "Reference",
+  "Référence du devis": "Estimate reference",
+  "Client / Maître d'ouvrage": "Client / project owner",
+  "Nom de l'entreprise": "Company name",
+  "Nom du client": "Client name",
+  "Devise": "Currency",
+  "TVA (%)": "VAT (%)",
+  "Total HT": "Total excluding VAT",
+  "Total TTC": "Total including VAT",
+  "Dosages & compléments": "Mix ratios & additions",
+  "Dosage ciment (sacs / m³)": "Cement mix (bags / m³)",
+  "Gravier (m³ / m³ béton)": "Gravel (m³ / m³ concrete)",
+  "Sable (m³ / m³ béton)": "Sand (m³ / m³ concrete)",
+  "Ciment (sacs / m³ béton)": "Cement (bags / m³ concrete)",
+  "Autre béton : fondations… (m³)": "Other concrete: foundations… (m³)",
+  "Ciment :": "Cement:",
+  "Sable :": "Sand:",
+  "Quantité de ciment": "Cement quantity",
+  "Quantité de sable": "Sand quantity",
+  "Étais": "Props",
+  "Nombre d’étais": "Number of props",
+  "Nombre d’étais par m²": "Number of props per m²",
+  "Nombre d’étais :": "Number of props:",
+  "Étais à commander": "Props to order",
+  "Étais exact": "Exact props",
+  "Surface totale des panneaux": "Total panel area",
+  "Surface totale": "Total area",
+  "Surface (m²)": "Area (m²)",
+  "Surface :": "Area:",
+  "Volume de béton": "Concrete volume",
+  "Volume béton": "Concrete volume",
+  "Volume béton paillasse": "Waist slab concrete volume",
+  "Béton de la dalle de compression": "Topping slab concrete",
+  "Surface totale des dalles": "Total slab area",
+  "Surface totale des murs": "Total wall area",
+  "Surface totale à crépir": "Total area to plaster",
+  "Épaisseur de compression (cm)": "Topping thickness (cm)",
+  "Nappe de compression": "Topping reinforcement mesh",
+  "Longueur totale de la dalle (m)": "Total slab length (m)",
+  "Largeur totale de la dalle (m)": "Total slab width (m)",
+  "Espacement selon longueur (cm)": "Spacing along length (cm)",
+  "Espacement selon largeur (cm)": "Spacing along width (cm)",
+  "Longueur du crochet (cm)": "Hook length (cm)",
+  "Nuance du fer": "Steel grade",
+  "Longueur totale de fer": "Total steel length",
+  "Barres exactes (÷ 12 m)": "Exact bars (÷ 12 m)",
+  "Barres exactes de 12 m": "Exact 12 m bars",
+  "Barres de 12 m (exact)": "12 m bars (exact)",
+  "Barres arrondies": "Rounded bars",
+  "Barres à commander": "Bars to order",
+  "Barres de 12 m à commander :": "12 m bars to order:",
+  "Fers longitudinaux": "Longitudinal bars",
+  "Fers verticaux": "Vertical bars",
+  "Nervures : béton et armatures": "Ribs: concrete and reinforcement",
+  "Nervures (total)": "Ribs (total)",
+  "Linéaire total des nervures": "Total rib length",
+  "Largeur de la nervure (cm)": "Rib width (cm)",
+  "Épaisseur de la nervure (cm)": "Rib thickness (cm)",
+  "Volume du béton des nervures": "Rib concrete volume",
+  "Béton des nervures": "Rib concrete",
+  "Nombre de fers par nervure": "Bars per rib",
+  "Linéaire de fer": "Steel length",
+  "Linéaire de fer des cadres": "Stirrup steel length",
+  "Cadres": "Stirrups",
+  "Espacement des cadres (cm)": "Stirrup spacing (cm)",
+  "Longueur développée d’un cadre, crochets compris (cm)": "Cut length of one stirrup, including hooks (cm)",
+  "Nombre total de cadres": "Total number of stirrups",
+  "Nuance": "Grade",
+  "Nuance cadre": "Stirrup grade",
+  "Nuance épingle": "Pin grade",
+  "Entraxe des nervures (m)": "Rib spacing (m)",
+  "Hourdis par m²": "Hollow blocks per m²",
+  "Hourdis (total)": "Hollow blocks (total)",
+  "Longueur totale nervures": "Total rib length",
+  "Lattes à commander": "Battens to order",
+  "Planches à commander": "Boards to order",
+  "Cavaliers à commander": "Chairs to order",
+  "Chapeaux à commander": "Top bars to order",
+  "Fers à commander": "Bars to order",
+  "Cadres à commander": "Stirrups to order",
+  "Configuration des versants": "Roof configuration",
+  "Deux versants symétriques": "Two symmetrical slopes",
+  "Versants indépendants": "Independent slopes",
+  "Quatre versants à croupes": "Four-sided hip roof",
+  "Nombre de versants": "Number of slopes",
+  "Nombre de tôles": "Number of roofing sheets",
+  "Bois pour les fermes": "Timber for trusses",
+  "Bois pour les pannes": "Timber for purlins",
+  "Longueur du bâtiment L (m)": "Building length L (m)",
+  "Largeur du bâtiment l (m)": "Building width l (m)",
+  "Largeur / portée l (m)": "Width / span l (m)",
+  "Débord latéral d (m)": "Side overhang d (m)",
+  "Débord de pignon dₚ (m)": "Gable overhang dₚ (m)",
+  "Débord d sur chaque côté (m)": "Overhang d on each side (m)",
+  "Pente (%)": "Pitch (%)",
+  "Pente des grands pans (%)": "Main slope pitch (%)",
+  "Pente des croupes (%)": "Hip slope pitch (%)",
+  "Angle grand pan": "Main slope angle",
+  "Angle croupe": "Hip slope angle",
+  "Course grand pan": "Main slope run",
+  "Course croupe": "Hip slope run",
+  "Hauteur au faîtage depuis l’égout": "Ridge height from eaves",
+  "Longueur du faîtage": "Ridge length",
+  "Rampant grand pan": "Main slope length",
+  "Rampant croupe": "Hip slope length",
+  "Longueur du rampant": "Slope length",
+  "Surface des deux grands pans": "Area of both main slopes",
+  "Surface des deux croupes": "Area of both hip slopes",
+  "Surface des deux versants": "Area of both slopes",
+  "Nombre de fermes": "Number of trusses",
+  "Entraxe des fermes (m)": "Truss spacing (m)",
+  "Pertes par surface (%)": "Area waste (%)",
+  "Largeur totale d’une tôle (m)": "Overall sheet width (m)",
+  "Longueur d’une tôle (m)": "Sheet length (m)",
+  "Recouvrement latéral (m)": "Side overlap (m)",
+  "Recouvrement en bout (m)": "End overlap (m)",
+  "Largeur utile": "Effective width",
+  "Longueur utile": "Effective length",
+  "Longueur utile de toiture": "Effective roof length",
+  "Méthode de tôles pour le devis": "Sheet estimation method",
+  "Par rangées": "By rows",
+  "Par surface avec pertes": "By area including waste",
+  "Estimation par surface (exacte)": "Area estimate (exact)",
+  "Estimation par surface (arrondie)": "Area estimate (rounded)",
+  "Rangées par versant": "Rows per slope",
+  "Tôles par rangée": "Sheets per row",
+  "Total par rangées": "Total by rows",
+  "Pannes par versant": "Purlins per slope",
+  "Total des pannes": "Total purlins",
+  "Entraxe des pannes sur le rampant (m)": "Purlin spacing along slope (m)",
+  "Longueur commerciale d’une pièce (m)": "Stock length (m)",
+  "Pertes bois des fermes (%)": "Truss timber waste (%)",
+  "Pertes bois des pannes (%)": "Purlin timber waste (%)",
+  "Pièces pour les fermes": "Pieces for trusses",
+  "Pièces pour les pannes": "Pieces for purlins",
+  "Chevrons de croupe": "Hip rafters",
+  "Rang k à partir de l’arêtier": "Rafter position k from hip",
+  "Entraxe e (m)": "Spacing e (m)",
+  "Longueur approximative du chevron k": "Approximate length of rafter k",
+  "Sable (ciment × 0,180)": "Sand (cement × 0.180)",
+  "Surface des dalles": "Slab area",
+  "Surface nette — 1 face (m²)": "Net area — 1 side (m²)",
+  "Deux faces (m²)": "Two sides (m²)",
+  "Murs à crépir": "Walls to plaster",
+  "Dalles à crépir": "Slabs to plaster",
+  "Prix visibles et modifiables": "Visible and editable prices",
+  "Lignes saisies": "Entered lines",
+  "Porte": "Door",
+  "Fenêtre": "Window",
+  "Portes multiples — L × H × nb": "Multiple doors — L × H × qty",
+  "Fenêtres multiples — L × H × nb": "Multiple windows — L × H × qty",
+  "Nb portes": "Number of doors",
+  "Nb fenêtres": "Number of windows",
+  "Nb murs": "Number of walls",
+  "Nb poteaux": "Number of columns",
+  "Nb dalles": "Number of slabs",
+  "Ouvertures (m²)": "Openings (m²)",
+  "Ouvertures :": "Openings:",
+  "Palier :": "Landing:",
+  "Section (m²)": "Section (m²)",
+  "Section totale": "Total section",
+  "Volume des nervures": "Rib volume",
+  "Chargement": "Loading",
+  "Chargement en cours": "Loading",
+  "Préparation en cours…": "Preparing…",
+  "Valider": "Validate",
+  "Modifier": "Edit",
+  "Ajouter": "Add",
+  "Fer :": "Steel:",
+  "Cadre :": "Stirrup:",
+  "Ciment": "Cement",
+  "Sable": "Sand",
+  "Béton": "Concrete",
+  "Fer": "Steel",
+  "Projet enregistré": "Saved project",
+  "Ambre": "Amber",
+  "Bleu": "Blue",
+  "Océan": "Ocean",
+  "Émeraude": "Emerald",
+  "Forêt": "Forest",
+  "Violet": "Purple",
+  "Rose": "Pink",
+  "Corail": "Coral",
+  "Ardoise": "Slate",
+  "Sélectionnez un fichier projet JSON dans la fenêtre qui s’ouvre.": "Select a JSON project file in the window that opens.",
+  "Sélection du fichier annulée.": "File selection cancelled.",
+  "Veuillez saisir un nom de projet.": "Please enter a project name.",
+  "Ce projet est déjà ouvert dans une autre fenêtre.": "This project is already open in another window.",
+  "Ce projet est déjà ouvert dans une autre fenêtre. Fermez-le là-bas avant de l’ouvrir ici.": "This project is already open in another window. Close it there before opening it here.",
+  "Ce projet est déjà ouvert dans une autre fenêtre. Fermez-le là-bas avant de continuer.": "This project is already open in another window. Close it there before continuing.",
+  "Projet enregistré dans l’application": "Project saved in the application",
+  "Chantier ouvert — bienvenue": "Project open — welcome",
+  "La nouvelle fenêtre a été bloquée. Autorisez les fenêtres de cette application.": "The new window was blocked. Allow pop-ups for this application.",
+  "Aucun projet enregistré à exporter.": "No saved project to export.",
+  "La sauvegarde locale a échoué. Le fichier exporté contiendra le travail actuellement affiché.": "Local saving failed. The exported file will contain the work currently displayed.",
+  "Imprimer le devis": "Print estimate",
+  "Devis": "Estimate",
+  "Accueil": "Home",
+  "Hourdis :": "Hollow blocks:",
+  "Nervures par panneau :": "Ribs per panel:",
+  "Longueur des nervures :": "Rib length:",
+  "Lattes :": "Battens:",
+  "Étais :": "Props:",
+  "Section, surface latérale de coffrage et volume de béton": "Section, formwork side area and concrete volume",
+  "Volume de béton et fers avec crochets": "Concrete volume and hooked bars",
+  "Surface des murs et nombre de parpaings à commander": "Wall area and number of blocks to order",
+  "Sections, coffrage et volumes de béton": "Sections, formwork and concrete volumes",
+  "Coffrage, surfaces et volumes de béton": "Formwork, areas and concrete volumes",
+  "Béton et armatures": "Concrete and reinforcement",
+  "Document livrable, imprimable en A4": "Final document, printable on A4",
+  "Heures": "Hours",
+  "Fers": "Reinforcement",
+  "Résultats béton": "Concrete results",
+  "Calculs non validés. Le ciment et le sable du crépissage ne sont pas encore enregistrés dans le devis.": "Calculations are not validated. Plaster cement and sand have not yet been added to the estimate.",
+  "Le linéaire provient des panneaux ci-dessus. Les sous-parties sont facultatives ; complétez tous les champs de chaque partie commencée. Les dimensions des cadres sont des longueurs développées incluant les crochets.": "The total length comes from the panels above. The sections are optional; complete every field in each section you start. Stirrup dimensions are cut lengths including hooks.",
+  "Volume = linéaire total × largeur × épaisseur (cm convertis en m). Saisir uniquement la hauteur de nervure sous la dalle de compression pour ne pas compter deux fois son béton.": "Volume = total length × width × thickness (cm converted to m). Enter only the rib height below the topping slab to avoid counting its concrete twice.",
+  "Linéaire de fer = linéaire total des nervures × nombre de fers par nervure. Estimation sans recouvrements, ancrages ni pertes.": "Steel length = total rib length × number of bars per rib. Estimate excludes overlaps, anchors and waste.",
+  "Par nervure : ⌈longueur de la nervure ÷ espacement⌉ + 1 cadres. Les quantités sont calculées panneau par panneau. L’estimation en barres ne remplace pas un plan de coupe.": "Per rib: ⌈rib length ÷ spacing⌉ + 1 stirrups. Quantities are calculated panel by panel. The bar estimate does not replace a cutting plan.",
+  "Les aciers de même nuance et diamètre des nervures sont regroupés avant arrondi pour le devis. Vérifier sections, ancrages et assemblages avec un professionnel.": "Rib steel of the same grade and diameter is combined before rounding for the estimate. Have sections, anchors and connections checked by a professional.",
+  "Volume de béton = surface totale des panneaux × épaisseur (convertie de cm en m). Le volume rejoint le devis après validation du module.": "Concrete volume = total panel area × thickness (converted from cm to m). The volume is added to the estimate after validating the module.",
+  "[ (longueur totale ÷ espacement selon longueur) × (largeur totale + crochet) + (largeur totale ÷ espacement selon largeur) × (longueur totale + crochet) ] ÷ 12 m. Espacements et crochet convertis de cm en m ; barres à commander arrondies au supérieur. Saisissez les dimensions globales de la dalle, indépendamment des panneaux.": "[ (total length ÷ lengthwise spacing) × (total width + hook) + (total width ÷ widthwise spacing) × (total length + hook) ] ÷ 12 m. Spacing and hook are converted from cm to m; bars to order are rounded up. Enter overall slab dimensions independently of the panels.",
+  "Chaque versant est supposé rectangulaire. Saisissez ses dimensions finies, débords compris : longueur parallèle à l’égout et largeur horizontale de l’égout au faîtage. Pour les versants triangulaires ou trapézoïdaux, cette estimation n’est pas adaptée.": "Each slope is assumed rectangular. Enter finished dimensions including overhangs: length parallel to the eaves and horizontal width from eaves to ridge. This estimate is not suitable for triangular or trapezoidal slopes.",
+  "Deux grands pans trapézoïdaux et deux croupes triangulaires. Pentes en pourcentage ; débord identique sur les quatre côtés.": "Two trapezoidal main slopes and two triangular hips. Enter pitches as percentages; the same overhang applies on all four sides.",
+  "Estimation indicative de toiture : deux versants symétriques, quatre versants à croupes ou versants rectangulaires saisis séparément. Saisissez toutes les valeurs utiles, y compris zéro lorsqu’il n’y a pas de débord ou de recouvrement. Les quantités de bois sont théoriques et ne tiennent pas compte du plan de coupe, des sections, des assemblages ni des contraintes de joints. La stabilité et le plan de charpente doivent être vérifiés par un professionnel qualifié.": "Indicative roof estimate: two symmetrical slopes, four-sided hip roof or individually entered rectangular slopes. Enter every required value, including zero where there is no overhang or overlap. Timber quantities are theoretical and do not account for the cutting plan, sections, connections or joint constraints. Stability and the framing plan must be checked by a qualified professional.",
+  "Estimation par surface uniquement, avec pertes pour les coupes en biais (souvent 10 à 15 %, à saisir). Les rampants diffèrent : vérifier séparément les longueurs de tôles à commander selon le plan.": "Area-based estimate only, including waste for angled cuts (often 10–15%, to be entered). Slope lengths differ: check sheet order lengths separately against the plan.",
+  "Le faîtage doit avoir une longueur strictement positive ; sinon réduire la pente des grands pans ou augmenter celle des croupes.": "The ridge length must be strictly positive; otherwise reduce the main slope pitch or increase the hip pitch.",
+  "Longueur indicative = k × e ÷ cos α₂. Ce résultat individuel n’est pas ajouté au devis ; le nombre et le plan de coupe doivent être établis sur le plan de charpente.": "Indicative length = k × e ÷ cos α₂. This individual result is not added to the estimate; quantity and cutting plan must be established from the framing plan.",
+  "Pour les versants indépendants, les fermes ne peuvent pas être déduites de leur seule géométrie : saisir le nombre et le métrage par ferme d’après un plan de charpente vérifié.": "For independent slopes, trusses cannot be inferred from their geometry alone: enter their number and length per truss from a verified framing plan.",
+  "Nombre de fermes complètes = ⌊longueur du faîtage ÷ entraxe⌋ + 1. Le métrage par ferme est à établir sur le plan de charpente. Ce total exclut les arêtiers et chevrons de croupe.": "Complete trusses = ⌊ridge length ÷ spacing⌋ + 1. Determine the length per truss from the framing plan. This total excludes hip rafters and hip jack rafters.",
+  "Rangées à partir de l’égout : j = 0, 1, … jusqu’au faîtage, avec entraxe mesuré sur le rampant. Le métrage additionne les deux grands pans et les deux croupes ; la rangée de longueur nulle est ignorée. Si une rangée tombe au faîtage, elle est comptée sur chaque grand pan : retirer le doublon selon le plan. Les joints doivent aussi être vérifiés.": "Rows from the eaves: j = 0, 1, … to the ridge, with spacing measured along the slope. Total length includes both main slopes and hips; zero-length rows are ignored. If a row falls on the ridge, it is counted on each main slope: remove the duplicate according to the plan. Joints must also be checked.",
+  "Toiture symétrique à deux versants : α = arctan(pente ÷ 100) ; rampant = (largeur ÷ 2 + débord latéral) ÷ cos α ; poinçon = largeur ÷ 2 × pente ; longueur utile = L + 2 × débord de pignon ; surface = 2 × rampant × longueur utile.": "Symmetrical two-slope roof: α = arctan(pitch ÷ 100); slope length = (width ÷ 2 + side overhang) ÷ cos α; king post = width ÷ 2 × pitch; effective length = L + 2 × gable overhang; area = 2 × slope length × effective length.",
+  "Méthode surface : surface × (1 + pertes) ÷ (largeur utile × longueur utile). Méthode rangées : somme, pour chaque versant, de ⌈longueur ÷ largeur utile⌉ × nombre de tôles sur le rampant. La méthode par rangées n’ajoute pas le pourcentage de pertes.": "Area method: area × (1 + waste) ÷ (effective width × effective length). Row method: sum, for each slope, ⌈length ÷ effective width⌉ × sheets along the slope. The row method does not add a waste percentage.",
+  "Toutes les saisies (murs, poteaux, amorces, poutres, chenage, dalles, corps creux, semelles, escalier, crépissage, main-d’œuvre, devis et paramètres) seront effacées et remplacées par un projet vierge. Cette action est irréversible.": "All entries (walls, columns, starter columns, beams, ring beams, slabs, hollow-block slabs, footings, stairs, plastering, labour, estimate and settings) will be erased and replaced with a blank project. This action cannot be undone.",
+  "Devis quantitatif établi sur la base des relevés de dimensions ci-contre. Quantités à confirmer sur site.": "Quantity estimate based on the dimensions recorded here. Quantities must be confirmed on site.",
+  "Nombre de fermes = ⌊L ÷ entraxe⌋ + 1 ; vérifier leur positionnement et les appuis en extrémité selon le plan. Par ferme : 2 × (rampant + débord supplémentaire) + (largeur + 2 × débord latéral) + poinçon + 2 × longueur d’une contre-fiche. Le rampant comprend déjà le débord latéral : saisir 0 pour le débord supplémentaire sauf si une longueur additionnelle est réellement prévue.": "Number of trusses = ⌊L ÷ spacing⌋ + 1; check their position and end supports against the plan. Per truss: 2 × (slope length + additional overhang) + (width + 2 × side overhang) + king post + 2 × brace length. The slope length already includes the side overhang: enter 0 for additional overhang unless extra length is actually planned.",
+  "Pannes par versant = ⌈rampant ÷ entraxe⌉ + 1 ; total et métrage : somme des quantités et longueurs de tous les versants. La formule demandée compte le +1 sur chaque versant : vérifier le comptage de la faîtière et de la sablière selon le plan. Les joints des pannes doivent tomber sur une ferme.": "Purlins per slope = ⌈slope length ÷ spacing⌉ + 1; total and length: sum the quantities and lengths for all slopes. The requested formula counts +1 on each slope: check ridge and eaves members against the plan. Purlin joints must be supported on a truss.",
+  "Arbalétriers par ferme": "Rafters per truss",
+  "Aucun cadre calculé.": "No stirrups calculated.",
+  "Aucun cadre de longrine calculé.": "No grade beam stirrups calculated.",
+  "Aucun cavalier calculé.": "No chairs calculated.",
+  "Aucun chapeau calculé.": "No top bars calculated.",
+  "Aucun fer de longrine calculé.": "No grade beam bars calculated.",
+  "Aucune armature calculée.": "No reinforcement calculated.",
+  "Aucune armature de dalle calculée.": "No slab reinforcement calculated.",
+  "Aucune armature de semelle calculée.": "No footing reinforcement calculated.",
+  "Aucune armature d’escalier calculée.": "No stair reinforcement calculated.",
+  "Aucune épingle calculée.": "No pins calculated.",
+  "Aucune épingle de longrine calculée.": "No grade beam pins calculated.",
+  "Béton marches": "Step concrete",
+  "Béton paillasses": "Waist slab concrete",
+  "Béton paliers": "Landing concrete",
+  "Chaque mur peut recevoir plusieurs portes et plusieurs fenêtres de dimensions différentes. Utilisez": "Each wall can contain several doors and windows of different dimensions. Use",
+  "Dosage sable (m³ / m³ de crépissage)": "Sand mix (m³ / m³ plaster)",
+  "Dosages du béton, devise, TVA et calcul automatique des prix": "Concrete mix ratios, currency, VAT and automatic price calculations",
+  "Débord supplémentaire par arbalétrier (m)": "Additional overhang per rafter (m)",
+  "Désignation, quantités, prix unitaires et montants": "Descriptions, quantities, unit prices and amounts",
+  "Géométrie, tôles, fermes et pannes": "Geometry, sheets, trusses and purlins",
+  "Haut. fenêtre (m)": "Window height (m)",
+  "Hauteur du poinçon": "King post height",
+  "Hourdis, nervures, longueur totale de nervures, Lattes multi-panneaux et Étais": "Hollow blocks, ribs, total rib length, multi-panel battens and props",
+  "Lattes (linéaire)": "Battens (linear length)",
+  "Les désignations sont pré-remplies et les": "Descriptions are pre-filled and",
+  "Les quantités des modules sont intégrées après": "Module quantities are included after",
+  "Long. 1 épingle (m)": "One pin length (m)",
+  "Long. fenêtre (m)": "Window length (m)",
+  "Longueur d’un arêtier (4 au total)": "Length of one hip rafter (4 total)",
+  "Longueur d’une panne de croupe à la rangée j": "Hip purlin length at row j",
+  "Longueur d’une panne de grand pan à la rangée j": "Main slope purlin length at row j",
+  "Longueur totale des épingles": "Total length of pins",
+  "Montant = quantité × prix unitaire.": "Amount = quantity × unit price.",
+  "Métrage des pannes des croupes": "Total hip purlin length",
+  "Métrage des pannes des grands pans": "Total main slope purlin length",
+  "Métrage total de bois par ferme (m, selon le plan)": "Total timber length per truss (m, from plan)",
+  "Nb épingles total": "Total number of pins",
+  "Nombre d’étais = Surface totale de tous les panneaux × Nombre d’étais par m² (arrondi au supérieur)": "Number of props = total area of all panels × number of props per m² (rounded up)",
+  "Plusieurs panneaux par dalle, Nappes 1 et 2 (Lit 1 et Lit 2), Cavaliers, Chapeaux, Lattes, Planches et Étais": "Multiple panels per slab, reinforcement meshes 1 and 2 (layers 1 and 2), chairs, top bars, battens, boards and props",
+  "Poinçon par ferme": "King post per truss",
+  "Quantité d’épingles :": "Number of pins:",
+  "Rangée j à partir de l’égout (0 = égout)": "Row j from eaves (0 = eaves)",
+  "Sous-module 1 — Palier (Béton & Fer)": "Submodule 1 — Landing (concrete & reinforcement)",
+  "Sous-modules Palier (volume béton et Fer Nappes 1 & 2) et Volet (partie Marches, partie Paillasse et Fer Nappes 1 & 2)": "Landing submodule (concrete volume and meshes 1 & 2) and flight submodule (steps, waist slab and meshes 1 & 2)",
+  "Surf. latérale (m²)": "Side area (m²)",
+  "Surface latérale (coffrage)": "Side area (formwork)",
+  "Surface totale à crépir et volume selon l’épaisseur saisie": "Total plaster area and volume based on entered thickness",
+  "Surfaces calculées": "Calculated areas",
+  "Total main-d’œuvre": "Total labour",
+  "Volume béton :": "Concrete volume:",
+  "Volume béton total": "Total concrete volume",
+  "Volume de béton et armatures des nappes 1 et 2 (Lit 1 et Lit 2 par nappe)": "Concrete volume and reinforcement for meshes 1 and 2 (layers 1 and 2 per mesh)",
+  "Volume de béton et fers avec longueur et crochets": "Concrete volume and bars with length and hooks",
+  "Volume de crépissage": "Plaster volume",
+  "Volume total béton": "Total concrete volume",
+  "(arrondi au supérieur).": "(rounded up).",
+  "(longueur porte × hauteur porte × nombre de portes) + (longueur fenêtre × hauteur fenêtre × nombre de fenêtres).": "(door length × door height × number of doors) + (window length × window height × number of windows).",
+  ", regroupés par nuance et diamètre.": ", grouped by grade and diameter.",
+  "longueur × emmarchement × épaisseur × nombre de volets.": "length × stair width × thickness × number of flights.",
+  "nombre total × longueur ÷ 12 m. Toutes les références validées sont envoyées au devis.": "total number × length ÷ 12 m. All validated references are sent to the estimate.",
+  "pour la commande. Après validation, seules les lignes": "for ordering. After validation, only the lines",
+  "quantités sont mises à jour automatiquement": "quantities are updated automatically",
+  "sont envoyées au devis.": "are sent to the estimate.",
+  "surface totale × (épaisseur en cm ÷ 100).": "total area × (thickness in cm ÷ 100).",
+  "tôles": "sheets",
+  "volume béton = longueur × largeur × épaisseur × nb ;": "concrete volume = length × width × thickness × qty;",
+  "Épaisseur et dosage du crépissage": "Plaster thickness and mix",
+  "Épaisseur saisie (cm)": "Entered thickness (cm)",
+  "Épingles": "Pins",
+  "Épingles :": "Pins:",
+  "Épingles total (ml)": "Total pin length (m)",
+  "Épingles à commander": "Pins to order",
+  "Épingles — barres exactes": "Pins — exact bars",
+  "Ø épingle": "Pin Ø",
+  "Σ panneaux [(largeur ÷ espacement) × (L + crochet) × nb]. Les espacements et les crochets sont saisis en centimètres, indépendamment pour chaque lit.": "Σ panels [(width ÷ spacing) × (L + hook) × qty]. Spacing and hooks are entered in centimetres, independently for each layer.",
+  "surface totale de tous les panneaux × nombre d’étais par m² (arrondi au supérieur), envoyé automatiquement au devis après validation.": "total area of all panels × props per m² (rounded up), automatically added to the estimate after validation.",
+  "surface totale de tous les panneaux × nombre d’étais par m² (arrondi au supérieur). Les résultats validés (armatures, cavaliers, chapeaux, lattes, planches et étais) alimentent automatiquement le devis.": "total area of all panels × props per m² (rounded up). Validated results (reinforcement, chairs, top bars, battens, boards and props) automatically update the estimate.",
+  "surface des panneaux ÷ (longueur d’une planche × largeur d’une planche), arrondi au supérieur et envoyé directement dans la ligne": "panel area ÷ (board length × board width), rounded up and sent directly to the line",
+  "vous pouvez ajouter autant de panneaux que nécessaire dans une même dalle (Longueur L, Largeur l, Épaisseur, Nb) ; chaque panneau possède ses propres nappes, cavaliers, chapeaux, lattes et planches ; les résultats sont cumulés pour la dalle et le devis.": "you can add as many panels as needed within a slab (length L, width l, thickness, quantity); each panel has its own meshes, chairs, top bars, battens and boards; results are combined for the slab and estimate.",
+  "plusieurs panneaux possibles, chacun calculé par [ ((longueur ÷ espacement sens L) + 1) × largeur + ((largeur ÷ espacement sens l) + 1) × longueur ] × nb, puis total ÷": "multiple panels can be entered, each calculated as [ ((length ÷ lengthwise spacing) + 1) × width + ((width ÷ widthwise spacing) + 1) × length ] × qty, then total ÷",
+  "nombre total saisi × longueur saisie ÷ 12 m. Toutes les références validées sont envoyées au devis avec une commande arrondie au supérieur par nuance (et par diamètre lorsqu’il est saisi).": "total number entered × length entered ÷ 12 m. All validated references are sent to the estimate, rounded up by grade (and by diameter when entered).",
+  "nombre total saisi × longueur saisie ÷ 12 m. Les commandes sont arrondies au supérieur par nuance (et par diamètre lorsqu’il est saisi). Pour une forme circulaire, le diamètre a/Ø est utilisé dans les deux directions du cadre.": "total number entered × length entered ÷ 12 m. Orders are rounded up by grade (and by diameter when entered). For a circular shape, diameter a/Ø is used in both stirrup directions.",
+  "mêmes formules sur la paillasse (L = longueur paillasse, l = emmarchement), regroupées par nuance et diamètre. Après validation, le volume béton total et toutes les barres à commander alimentent automatiquement le devis.": "same formulas for the waist slab (L = waist slab length, l = stair width), grouped by grade and diameter. After validation, total concrete volume and all bars to order automatically update the estimate.",
+  "depuis les modules (parpaings : quantité du devis validé des murs ; poteaux et amorce : hauteur totale ; poutres, longrines, chenage : longueur totale ; semelles : nombre ; crépissage, dalles : surfaces m²). Seul le prix unitaire reste à saisir. Après validation, les lignes sont envoyées dans la section MAIN-D’ŒUVRE du devis et s’ajoutent au total HT.": "from the modules (blocks: validated wall estimate quantity; columns and starter columns: total height; beams, grade beams and ring beams: total length; footings: count; plastering and slabs: area in m²). Only unit price remains to be entered. After validation, lines are sent to the estimate LABOUR section and added to the total before VAT.",
+  "((largeur − enrobage) ÷ espacement) × (longueur + longueur des crochets). Chaque lit possède sa propre nuance, son diamètre, son enrobage, son espacement et sa longueur de crochets (saisis en centimètres puis convertis en mètres). Le résultat est multiplié par le nombre de semelles et divisé par": "((width − cover) ÷ spacing) × (length + hook length). Each layer has its own grade, diameter, cover, spacing and hook length (entered in centimetres then converted to metres). The result is multiplied by the number of footings and divided by",
+  ". Les lignes de même désignation et de même unité sont regroupées : leur quantité est la somme des sources validées. Si leurs prix diffèrent, le prix affiché est une moyenne pondérée qui conserve le montant total ; modifier ce prix l’applique à toutes les lignes du groupe. Les quantités regroupées se modifient dans leurs modules. Pour les épingles, renseignez le diamètre puis revalidez le module afin de les regrouper avec les autres aciers.": ". Lines with the same description and unit are grouped: their quantity is the sum of validated sources. If prices differ, the displayed price is a weighted average preserving the total amount; changing it applies to all lines in the group. Change grouped quantities in their modules. For pins, enter a diameter and revalidate the module to group them with other steel.",
+  "Angle α": "Angle α",
+  "Barres / 12 m": "Bars / 12 m",
+  "Bois par ferme": "Timber per truss",
+  "Bois total des fermes": "Total truss timber",
+  "Bois total des pannes": "Total purlin timber",
+  "Cadres par chenage": "Stirrups per ring beam",
+  "Cadres par longrine": "Stirrups per grade beam",
+  "Cadres par poutre": "Stirrups per beam",
+  "Coffrage 3 faces": "Formwork, 3 faces",
+  "Deux contre-fiches par ferme": "Two braces per truss",
+  "Diamètre épingle": "Pin diameter",
+  "Désignation de la longrine": "Grade beam description",
+  "Désignation de la poutre": "Beam description",
+  "Désignation du chenage": "Ring beam description",
+  "Emmarchement (m)": "Stair width (m)",
+  "Enrobage à déduire (cm)": "Cover to deduct (cm)",
+  "Entrait par ferme": "Tie beam per truss",
+  "Espacement sens largeur (m)": "Widthwise spacing (m)",
+  "Espacement sens longueur (m)": "Lengthwise spacing (m)",
+  "Fer calculé": "Calculated reinforcement",
+  "Fers par chenage": "Bars per ring beam",
+  "Fers par poutre": "Bars per beam",
+  "Giron (m)": "Tread depth (m)",
+  "Hauteur de marche (m)": "Riser height (m)",
+  "Hauteur h (m)": "Height h (m)",
+  "Hourdis": "Hollow blocks",
+  "Joint (cm)": "Joint (cm)",
+  "Larg. panneau (m)": "Panel width (m)",
+  "Larg. poutre (m)": "Beam width (m)",
+  "Largeur b (m)": "Width b (m)",
+  "Largeur du panneau (m)": "Panel width (m)",
+  "Largeur d’une planche (m)": "Board width (m)",
+  "Largeur l (m)": "Width l (m)",
+  "Lattes exact (÷ 4,9)": "Exact battens (÷ 4.9)",
+  "Linéaire total": "Total linear length",
+  "Long. nervures": "Rib length",
+  "Long. panneau (m)": "Panel length (m)",
+  "Longueur L (m)": "Length L (m)",
+  "Longueur de fer calculée": "Calculated steel length",
+  "Longueur de la poutre (m)": "Beam length (m)",
+  "Longueur des crochets (cm)": "Hook length (cm)",
+  "Longueur du chenage (m)": "Ring beam length (m)",
+  "Longueur du fer (m)": "Bar length (m)",
+  "Longueur du panneau (m)": "Panel length (m)",
+  "Longueur d’un cadre": "Stirrup length",
+  "Longueur d’un cavalier (m)": "Chair length (m)",
+  "Longueur d’un chapeau (m)": "Top bar length (m)",
+  "Longueur d’un fer (m)": "Bar length (m)",
+  "Longueur d’une contre-fiche (m)": "Brace length (m)",
+  "Longueur d’une planche (m)": "Board length (m)",
+  "Longueur d’une épingle (m)": "Pin length (m)",
+  "Longueur totale": "Total length",
+  "Longueur totale calculée": "Calculated total length",
+  "Longueur totale des crochets (m)": "Total hook length (m)",
+  "Marge de casse (%)": "Breakage allowance (%)",
+  "Nb fers": "Number of bars",
+  "Nervures / panneau": "Ribs / panel",
+  "Nombre de cavaliers": "Number of chairs",
+  "Nombre de chapeaux": "Number of top bars",
+  "Nombre de chenages": "Number of ring beams",
+  "Nombre de lattes": "Number of battens",
+  "Nombre de longrines": "Number of grade beams",
+  "Nombre de marches total": "Total number of steps",
+  "Nombre de planches": "Number of boards",
+  "Nombre de poutres": "Number of beams",
+  "Nombre de volets": "Number of flights",
+  "Nombre total": "Total number",
+  "Nombre total de fermes (selon le plan)": "Total trusses (from plan)",
+  "Nombre total de fers": "Total number of bars",
+  "Planches exact": "Exact boards",
+  "Surface": "Area",
+  "Surface 4 faces": "Area of 4 faces",
+  "Surface du panneau": "Panel area",
+  "Surface d’une planche": "Board area",
+  "Volume d’une marche": "Volume per step",
+  "Volume total marches": "Total step volume",
+  "Ce projet enregistré est introuvable.": "This saved project could not be found.",
+  "Ce projet est utilisé dans une autre fenêtre : sauvegarde interrompue. Exportez votre travail.": "This project is being used in another window: saving has stopped. Export your work.",
+  "Choisissez « Enregistrer au format PDF » pour télécharger le devis": "Choose “Save as PDF” to download the estimate",
+  "Ciment et sable du crépissage enregistrés dans le devis": "Plaster cement and sand saved to the estimate",
+  "Complétez les données de base et tous les champs des sous-modules commencés avant de valider. Renseignez au moins un sous-module de matériaux.": "Complete the basic data and every field in each started submodule before validating. Complete at least one materials submodule.",
+  "Créez ou ouvrez d’abord un projet": "Create or open a project first",
+  "Crépissage retiré du devis": "Plastering removed from the estimate",
+  "Effacer toutes les saisies de toiture ?": "Clear all roof entries?",
+  "Impossible de conserver le projet actuel dans les récents. Exportez-le et libérez de l’espace avant de le remplacer.": "Unable to keep the current project in saved projects. Export it and free up space before replacing it.",
+  "Impossible de créer le projet : stockage indisponible.": "Unable to create the project: storage unavailable.",
+  "Impossible de préparer le fichier projet.": "Unable to prepare the project file.",
+  "Impossible de préparer l’espace de travail. Le projet enregistré est conservé.": "Unable to prepare the workspace. The saved project has been kept.",
+  "Impossible de restaurer le projet précédent.": "Unable to restore the previous project.",
+  "Impossible d’ouvrir ce fichier. Choisissez un fichier projet JSON valide de GROS ŒUVRE PRO.": "Unable to open this file. Choose a valid GROS ŒUVRE PRO project JSON file.",
+  "Impossible d’ouvrir ce projet récent.": "Unable to open this saved project.",
+  "Impossible d’ouvrir le projet enregistré.": "Unable to open the saved project.",
+  "Le fichier projet ne peut pas être chargé. Il reste disponible pour export.": "The project file could not be loaded. It remains available for export.",
+  "Le fichier projet ne peut pas être chargé. Le projet précédent a été conservé.": "The project file could not be loaded. The previous project has been kept.",
+  "Module réactivé — validez ses calculs pour mettre à jour le devis": "Module re-enabled — validate its calculations to update the estimate",
+  "Ouvrir un autre projet ? Le projet actuel sera conservé dans les projets récents sur cet appareil. Exportez-le pour garder une copie indépendante.": "Open another project? The current project will be kept in saved projects on this device. Export it to keep a separate backup.",
+  "Pour calculer la nappe de compression, saisissez une longueur, une largeur et les deux espacements supérieurs à zéro.": "To calculate the topping mesh, enter positive length, width and both spacings.",
+  "Pour envoyer la nappe de compression au devis, renseignez un diamètre entier entre 2 et 40 mm.": "To add the topping mesh to the estimate, enter an integer diameter between 2 and 40 mm.",
+  "Prix total recalculé automatiquement": "Total price automatically recalculated",
+  "Quantité recalculée automatiquement": "Quantity automatically recalculated",
+  "Retirer les quantités de crépissage du devis ?": "Remove plastering quantities from the estimate?",
+  "Saisies de toiture effacées": "Roof entries cleared",
+  "Saisissez les murs ou les dalles avant de valider le crépissage": "Enter walls or slabs before validating plastering",
+  "Stockage indisponible.": "Storage unavailable.",
+  "Supprimer toutes les lignes regroupées de cette désignation ? Les lignes automatiques peuvent réapparaître après recalcul.": "Delete all grouped lines with this description? Automatic lines may reappear after recalculation.",
+  "Renseignez au moins un panneau et un entraxe de nervures positif.": "Enter at least one panel and a positive rib spacing.",
+  "Chaque panneau doit avoir des dimensions positives, une largeur de poutre positive ou nulle et un nombre entier positif.": "Each panel must have positive dimensions, a non-negative beam width and a positive integer quantity.",
+  "Saisissez la largeur et l’épaisseur de nervure positives.": "Enter a positive rib width and thickness.",
+  "Saisissez un nombre entier de fers positif et une nuance et un diamètre valides.": "Enter a positive integer number of bars and a valid grade and diameter.",
+  "Saisissez un espacement et une longueur de cadre positifs, une nuance et un diamètre valides.": "Enter positive stirrup spacing and length, and a valid grade and diameter.",
+  "Quantité trop grande : vérifiez les valeurs.": "Quantity too large: check the values.",
+  "Aucune armature longitudinale calculée.": "No longitudinal reinforcement calculated.",
+  "Aucune armature verticale calculée.": "No vertical reinforcement calculated.",
+  "BÉTON": "CONCRETE",
+  "MATÉRIAUX": "MATERIALS",
+  "MATÉRIELS": "EQUIPMENT",
+  "Béton :": "Concrete:",
+  "Béton du palier": "Landing concrete",
+  "Cadres / amorce": "Stirrups / starter column",
+  "Cadres / poteau": "Stirrups / column",
+  "Cadres total (ml)": "Total stirrup length (m)",
+  "Cadres — barres exactes": "Stirrups — exact bars",
+  "Cavaliers (longueur)": "Chairs (length)",
+  "Chapeaux (longueur)": "Top bars (length)",
+  "Ciment (parpaings ÷ 30)": "Cement (blocks ÷ 30)",
+  "Coffrage total (3 faces)": "Total formwork (3 faces)",
+  "Coffrage, volume et armatures HA/RL en barres de 12 m": "Formwork, volume and HA/RL reinforcement in 12 m bars",
+  "Dimensions et béton": "Dimensions and concrete",
+  "Dimensions, surface et volume": "Dimensions, area and volume",
+  "Fer (Nappe 1 et Nappe 2) :": "Reinforcement (mesh 1 and mesh 2):",
+  "Fer de la longrine": "Grade beam reinforcement",
+  "Fer des nappes :": "Mesh reinforcement:",
+  "Fer nappe 1": "Mesh 1 steel",
+  "Fer nappe 2": "Mesh 2 steel",
+  "Fer paliers": "Landing reinforcement",
+  "Fer total (ml)": "Total steel length (m)",
+  "Fer total escalier": "Total stair reinforcement",
+  "Fer total sens L": "Total lengthwise steel",
+  "Fer total sens l": "Total widthwise steel",
+  "Fer volets": "Flight reinforcement",
+  "Fers / amorce": "Bars / starter column",
+  "Fers / poteau": "Bars / column",
+  "Fers des chenages :": "Ring beam bars:",
+  "Fers des poutres :": "Beam bars:",
+  "Fers verticaux :": "Vertical bars:",
+  "Haut. fer (m)": "Bar height (m)",
+  "Haut. poteau (m)": "Column height (m)",
+  "Linéaire :": "Linear length:",
+  "Lit 1 (sens longueur L) :": "Layer 1 (lengthwise L):",
+  "Lit 1 — sens longueur L": "Layer 1 — lengthwise L",
+  "Lit 2 (sens largeur l) :": "Layer 2 (widthwise l):",
+  "Lit 2 — sens largeur l": "Layer 2 — widthwise l",
+  "Long. 1 cadre (m)": "One stirrup length (m)",
+  "Longueur d’un cadre :": "One stirrup length:",
+  "Longueur totale chapeaux": "Total top bar length",
+  "Longueur totale des cadres": "Total stirrup length",
+  "Longueur totale des cadres :": "Total stirrup length:",
+  "Longueur totale des fers": "Total bar length",
+  "Nombre de lattes :": "Number of battens:",
+  "Nombre de lattes = [ ((longueur ÷ espacement sens L) + 1) × largeur + ((largeur ÷ espacement sens l) + 1) × longueur ] ÷ 4,9": "Number of battens = [ ((length ÷ lengthwise spacing) + 1) × width + ((width ÷ widthwise spacing) + 1) × length ] ÷ 4.9",
+  "Nombre de planches :": "Number of boards:",
+  "Nombre de planches = Surface du panneau ÷ (Longueur d’une planche × Largeur d’une planche) (arrondi au supérieur)": "Number of boards = panel area ÷ (board length × board width) (rounded up)",
+  "Panneaux de dalle :": "Slab panels:",
+  "Parpaings (exact)": "Blocks (exact)",
+  "Partie Marches": "Steps section",
+  "Partie Paillasse": "Waist slab section",
+  "Pour chaque chapeau : (longueur × nombre) ÷ 12 m. Barres à commander regroupées par nuance et diamètre.": "For each top bar: (length × quantity) ÷ 12 m. Bars to order are grouped by grade and diameter.",
+  "Quantité de fer :": "Steel quantity:",
+  "Quantité de fer des cavaliers = (nombre × longueur) ÷ 12 m": "Chair steel quantity = (number × length) ÷ 12 m",
+  "Saisissez une longueur et une largeur positives, ainsi que les deux débords et la pente (zéro accepté).": "Enter positive length and width, both overhangs and pitch (zero accepted).",
+  "Sous-module 2 — Volet (Marches, Paillasse & Fer)": "Submodule 2 — Flight (steps, waist slab & reinforcement)",
+  "Surface = (longueur × hauteur − ouvertures) × nombre de murs": "Area = (length × height − openings) × number of walls",
+  "Surface d'un parpaing, joint inclus :": "Area of one block, including joint:",
+  "Surface mur (m²)": "Wall area (m²)",
+  "Surface totale (4 faces)": "Total area (4 faces)",
+  "Surface totale :": "Total area:",
+  "Total :": "Total:",
+  "Total Nappe 1 :": "Total mesh 1:",
+  "Total Nappe 2 :": "Total mesh 2:",
+  "Total de ce palier (béton & armatures)": "Landing total (concrete & reinforcement)",
+  "Total de ce volet (béton & armatures)": "Flight total (concrete & reinforcement)",
+  "Volet — Fer (Nappe 1 et Nappe 2) :": "Flight — reinforcement (meshes 1 and 2):",
+  "Volet — partie Marches :": "Flight — steps:",
+  "Volet — partie Paillasse :": "Flight — waist slab:",
+  "Volume (m³)": "Volume (m³)",
+  "Volume :": "Volume:",
+  "Volume béton palier = Longueur × Largeur × Épaisseur × Nb": "Landing concrete volume = length × width × thickness × qty",
+  "Volume marches :": "Step volume:",
+  "Volume marches = ((Giron × Hauteur de marche) ÷ 2) × Emmarchement × Nombre de marches total": "Step volume = ((tread depth × riser height) ÷ 2) × stair width × total number of steps",
+  "Volume paillasse :": "Waist slab volume:",
+  "Volume paillasse = Longueur × Emmarchement × Épaisseur × Nombre de volets": "Waist slab volume = length × stair width × thickness × number of flights",
+  "Volume total": "Total volume",
+  "Volume total des dalles": "Total slab volume",
+  "hauteur du fer × nombre de fers × nombre de poteaux.": "bar height × number of bars × number of columns.",
+  "hauteur du fer × nombre de fers × nombre d’amorces.": "bar height × number of bars × number of starter columns.",
+  "longueur du chapeau × nombre total de chapeaux ÷ 12.": "top bar length × total number of top bars ÷ 12.",
+  "longueur du fer × nombre de fers × nombre de chenages ÷ 12.": "bar length × number of bars × number of ring beams ÷ 12.",
+  "longueur du fer × nombre de fers × nombre de poutres ÷ 12.": "bar length × number of bars × number of beams ÷ 12.",
+  "longueur d’un cadre × nombre de cadres saisi × nombre de chenages.": "one stirrup length × entered number of stirrups × number of ring beams.",
+  "longueur d’un cadre × nombre de cadres saisi × nombre de poteaux.": "one stirrup length × entered number of stirrups × number of columns.",
+  "longueur d’un cadre × nombre de cadres saisi × nombre de poutres.": "one stirrup length × entered number of stirrups × number of beams.",
+  "longueur d’un cadre × nombre de cadres saisi × nombre d’amorces.": "one stirrup length × entered number of stirrups × number of starter columns.",
+  "longueur × largeur × hauteur × nombre de longrines.": "length × width × height × number of grade beams.",
+  "longueur × largeur × hauteur × nombre.": "length × width × height × quantity.",
+  "longueur ÷ entraxe (arrondi sup.).": "length ÷ spacing (rounded up).",
+  "nb de nervures × (largeur panneau + largeur poutre) × nb de panneaux.": "number of ribs × (panel width + beam width) × number of panels.",
+  "surface × hourdis/m² (arrondi sup.).": "area × hollow blocks/m² (rounded up).",
+  "volume × dosage ciment.": "volume × cement mix ratio.",
+  "volume × dosage sable saisi.": "volume × entered sand mix ratio.",
+  "volume × dosage sable.": "volume × sand mix ratio.",
+  "· Nombre de lattes :": "· Number of battens:",
+  "À commander (arrondi sup.)": "To order (rounded up)",
+  "À préciser": "To be specified",
+  "Ø cadre": "Stirrup Ø",
+  "Ø fer": "Bar Ø",
+  "à commander": "to order",
+  "à commander par profil": "to order per profile",
+  "Σ panneaux [(L ÷ espacement) × (largeur + crochet) × nb] ;": "Σ panels [(L ÷ spacing) × (width + hook) × qty];",
+  "((L − enrobage) ÷ espacement) × (largeur + crochets)": "((L − cover) ÷ spacing) × (width + hooks)",
+  "((giron × hauteur de marche) ÷ 2) × emmarchement × nombre de marches total.": "((tread depth × riser height) ÷ 2) × stair width × total number of steps.",
+  "((largeur − enrobage) ÷ espacement) × (L + crochets)": "((width − cover) ÷ spacing) × (L + hooks)",
+  "((longueur − enrobage) ÷ espacement) × (largeur + longueur des crochets) ;": "((length − cover) ÷ spacing) × (width + hook length);",
+  "(L ÷ espacement) × (largeur + 0,15 m) × nb": "(L ÷ spacing) × (width + 0.15 m) × qty",
+  "(L ÷ espacement) × (largeur + 0,15 m) × nb ;": "(L ÷ spacing) × (width + 0.15 m) × qty;",
+  "(L ÷ espacement) × (largeur + crochet) × nb": "(L ÷ spacing) × (width + hook) × qty",
+  "(largeur ÷ espacement) × (L + 0,15 m) × nb": "(width ÷ spacing) × (L + 0.15 m) × qty",
+  "(largeur ÷ espacement) × (L + 0,15 m) × nb.": "(width ÷ spacing) × (L + 0.15 m) × qty.",
+  "(largeur ÷ espacement) × (L + crochet) × nb": "(width ÷ spacing) × (L + hook) × qty",
+  "(longueur du fer + longueur totale des crochets) × nombre total saisi.": "(bar length + total hook length) × total quantity entered.",
+  "(longueur × nombre) ÷": "(length × quantity) ÷",
+  "(nombre × longueur) ÷": "(quantity × length) ÷",
+  "2 × (largeur b − 2 × enrobage) + 2 × (hauteur h − 2 × enrobage) + 0,07 m.": "2 × (width b − 2 × cover) + 2 × (height h − 2 × cover) + 0.07 m.",
+  "[(largeur b − enrobage) + (hauteur h − enrobage)] × 2 + 0,10 m.": "[(width b − cover) + (height h − cover)] × 2 + 0.10 m.",
+  "[(largeur − enrobage) + (hauteur − enrobage)] × 2 + 0,10 m, puis longueur d’un cadre × cadres par longrine × nombre de longrines.": "[(width − cover) + (height − cover)] × 2 + 0.10 m, then one stirrup length × stirrups per grade beam × number of grade beams.",
+  "[(longueur a − enrobage) + (largeur b − enrobage)] × 2 + 0,10 m.": "[(length a − cover) + (width b − cover)] × 2 + 0.10 m.",
+  "[(longueur mur × hauteur mur) − ouvertures] × nombre de murs × 2 + surface des dalles.": "[(wall length × wall height) − openings] × number of walls × 2 + slab area."
+};
+const PALETTES = {
+  ambre: { ui:'#f59e0b', pale:'#fcd34d', deep:'#d97706', texte:'#241c02' },
+  bleu: { ui:'#2563eb', pale:'#93c5fd', deep:'#1d4ed8', texte:'#ffffff' },
+  ocean: { ui:'#0e7490', pale:'#67e8f9', deep:'#155e75', texte:'#ffffff' },
+  emeraude: { ui:'#047857', pale:'#6ee7b7', deep:'#065f46', texte:'#ffffff' },
+  foret: { ui:'#3f6212', pale:'#bef264', deep:'#365314', texte:'#ffffff' },
+  violet: { ui:'#7e22ce', pale:'#d8b4fe', deep:'#6b21a8', texte:'#ffffff' },
+  rose: { ui:'#be185d', pale:'#f9a8d4', deep:'#9d174d', texte:'#ffffff' },
+  corail: { ui:'#c2410c', pale:'#fdba74', deep:'#9a3412', texte:'#ffffff' },
+  ardoise: { ui:'#475569', pale:'#cbd5e1', deep:'#334155', texte:'#ffffff' }
+};
+let paletteApp = 'ambre', langueApp = 'fr';
+const textesOriginaux = new WeakMap(), attributsOriginaux = new WeakMap();
+function appliquerPalette() {
+  const root = document.documentElement, palette = PALETTES[paletteApp] || PALETTES.ambre;
+  const dark = root.dataset.theme === 'dark';
+  root.dataset.palette = paletteApp;
+  root.style.setProperty('--accent-ui', palette.ui);
+  root.style.setProperty('--accent-pale', palette.pale);
+  root.style.setProperty('--accent-deep', palette.deep);
+  root.style.setProperty('--accent-on', palette.texte);
+  root.style.setProperty('--brand', dark ? palette.pale : palette.deep);
+  root.style.setProperty('--brand-2', dark ? palette.pale : palette.ui);
+  root.style.setProperty('--brand-soft', `color-mix(in srgb, ${palette.ui} 9%, var(--surface))`);
+  root.style.setProperty('--brand-border', `color-mix(in srgb, ${palette.ui} 30%, var(--surface))`);
+}
+function changerPalette(nom) {
+  if (!Object.prototype.hasOwnProperty.call(PALETTES, nom)) nom = 'ambre';
+  paletteApp = nom; $('palette-app').value = nom; appliquerPalette();
+  try { localStorage.setItem('go-palette', nom); } catch (_) {}
+}
+function traduireTexte(texte) {
+  if (langueApp !== 'en') return texte;
+  const match = texte.match(/^(\s*)([\s\S]*?)(\s*)$/);
+  if (!match) return texte;
+  const original = match[2];
+  let anglais = TRADUCTIONS[original];
+  if (!anglais && original.startsWith('Nervures : ')) {
+    const phrases = original.slice(11).match(/[^.!?]+[.!?]?/g) || [];
+    anglais = 'Ribs: ' + phrases.map(p => TRADUCTIONS[p.trim()] || p.trim()).join(' ');
+  }
+  if (!anglais) {
+    const message = original.match(/^Calculs non validés\. Le module (.+) n’alimente pas encore le devis\.$/);
+    if (message) anglais = 'Calculations not validated. ' + (TRADUCTIONS[message[1]] || message[1]) + ' has not yet been added to the estimate.';
+  }
+  if (!anglais && /^Sauvegardé à /.test(original)) anglais = original.replace(/^Sauvegardé à /, 'Saved at ');
+  if (!anglais && /^Modifié le /.test(original)) anglais = original.replace(/^Modifié le /, 'Modified on ');
+  return anglais ? match[1] + anglais + match[3] : texte;
+}
+function elementPersonnel(element) {
+  return !!element?.closest('script,style,textarea,[contenteditable="true"],.recent-projet b,#projet-nom-affiche,[id^="panneau-dalle-titre-"]');
+}
+function traduireNoeud(noeud) {
+  if (noeud.nodeType === Node.TEXT_NODE) {
+    const parent = noeud.parentElement;
+    if (!parent || elementPersonnel(parent)) return;
+    const actuel = noeud.nodeValue, ancien = textesOriginaux.get(noeud);
+    const origine = ancien && actuel === ancien.dernier ? ancien.origine : actuel;
+    const traduit = traduireTexte(origine);
+    if (parent.tagName === 'OPTION' && traduit !== origine && !parent.hasAttribute('value')) parent.value = parent.value;
+    textesOriginaux.set(noeud, { origine, dernier: traduit });
+    if (actuel !== traduit) noeud.nodeValue = traduit;
+  } else if (noeud.nodeType === Node.ELEMENT_NODE) {
+    if (elementPersonnel(noeud)) return;
+    let attributs = attributsOriginaux.get(noeud) || {};
+    ['placeholder','title','aria-label'].forEach(nom => {
+      if (!noeud.hasAttribute(nom)) return;
+      const actuel = noeud.getAttribute(nom), ancien = attributs[nom];
+      const origine = ancien && actuel === ancien.dernier ? ancien.origine : actuel;
+      const traduit = traduireTexte(origine);
+      attributs[nom] = { origine, dernier: traduit };
+      if (actuel !== traduit) noeud.setAttribute(nom, traduit);
+    });
+    attributsOriginaux.set(noeud, attributs);
+    for (const enfant of noeud.childNodes) traduireNoeud(enfant);
+  }
+}
+let traductionPlanifiee = false;
+const zonesATraduire = new Set();
+function planifierTraduction(zone) {
+  if (zone) zonesATraduire.add(zone.nodeType === Node.TEXT_NODE ? zone.parentNode : zone);
+  if (traductionPlanifiee) return;
+  traductionPlanifiee = true;
+  requestAnimationFrame(() => {
+    traductionPlanifiee = false;
+    const zones = [...zonesATraduire]; zonesATraduire.clear();
+    zones.forEach(zone => { if (zone?.isConnected) traduireNoeud(zone); });
+  });
+}
+function changerLangue(langue) {
+  langueApp = langue === 'en' ? 'en' : 'fr';
+  document.documentElement.lang = langueApp; $('langue-app').value = langueApp;
+  try { localStorage.setItem('go-langue', langueApp); } catch (_) {}
+  traduireNoeud(document.body);
+}
+function initialiserPreferences() {
+  try {
+    const p = localStorage.getItem('go-palette'); if (Object.prototype.hasOwnProperty.call(PALETTES, p)) paletteApp = p;
+    langueApp = localStorage.getItem('go-langue') === 'en' ? 'en' : 'fr';
+  } catch (_) {}
+  $('palette-app').value = paletteApp; $('langue-app').value = langueApp;
+  document.documentElement.lang = langueApp; appliquerPalette(); traduireNoeud(document.body);
+  const observateur = new MutationObserver(mutations => {
+    mutations.forEach(m => {
+      if (m.type === 'characterData') planifierTraduction(m.target);
+      else if (m.type === 'attributes') planifierTraduction(m.target);
+      else m.addedNodes.forEach(n => planifierTraduction(n));
+    });
+  });
+  observateur.observe(document.body, { subtree:true, childList:true, characterData:true, attributes:true, attributeFilter:['title','placeholder','aria-label'] });
+}
+// Keep appearance and language consistent across open windows without touching project data.
+window.addEventListener('storage', event => {
+  if (event.key === 'go-langue') {
+    langueApp = event.newValue === 'en' ? 'en' : 'fr';
+    document.documentElement.lang = langueApp; $('langue-app').value = langueApp; traduireNoeud(document.body);
+  } else if (event.key === 'go-palette') {
+    paletteApp = Object.prototype.hasOwnProperty.call(PALETTES, event.newValue) ? event.newValue : 'ambre';
+    $('palette-app').value = paletteApp; appliquerPalette();
+  } else if (event.key === 'go-theme') {
+    document.documentElement.dataset.theme = event.newValue === 'dark' ? 'dark' : 'light';
+    $('btn-theme').innerHTML = `<i class="fa-solid ${document.documentElement.dataset.theme === 'dark' ? 'fa-sun' : 'fa-moon'}"></i>`;
+    appliquerPalette();
+  }
+});
+const alerteNative = window.alert.bind(window), confirmationNative = window.confirm.bind(window);
+window.alert = message => alerteNative(traduireTexte(String(message)));
+window.confirm = message => confirmationNative(traduireTexte(String(message)));
+
 function basculerTheme() {
   const dark = document.documentElement.dataset.theme !== 'dark';
   document.documentElement.dataset.theme = dark ? 'dark' : 'light';
   $('btn-theme').innerHTML = `<i class="fa-solid ${dark ? 'fa-sun' : 'fa-moon'}"></i>`;
+  appliquerPalette();
   try { localStorage.setItem('go-theme', dark ? 'dark' : 'light'); } catch (e) {}
 }
 
 /* ============================================================
    PERSISTANCE (localStorage) + EXPORT / IMPORT
    ============================================================ */
-const CLE = 'gros-oeuvre-projet-v2';
+const CLE_ANCIENNE = 'gros-oeuvre-projet-v2';
 const CLE_RECENTS = 'gros-oeuvre-projets-recents-v1';
-const MAX_RECENTS = 10;
+const PREFIXE_PROJET = 'gros-oeuvre-projet-enregistre:';
+const PREFIXE_VERROU = 'gros-oeuvre-projet-verrou:';
 const nouvelIdProjet = () => (globalThis.crypto?.randomUUID ? globalThis.crypto.randomUUID() : Date.now().toString(36) + '-' + Math.random().toString(36).slice(2));
+// Chaque fenêtre a son espace de travail ; un marqueur unique évite la copie de sessionStorage par window.open.
+const sessionFenetre = (() => {
+  const marqueur = new URL(location.href).searchParams.get('nouvelle-fenetre');
+  if (marqueur && marqueur !== sessionStorage.getItem('go-fenetre-marqueur')) {
+    sessionStorage.setItem('go-fenetre-id', nouvelIdProjet());
+    sessionStorage.setItem('go-fenetre-marqueur', marqueur);
+    sessionStorage.removeItem('go-ouverture-projet'); sessionStorage.removeItem('go-import-sauvegarde');
+  }
+  let id = sessionStorage.getItem('go-fenetre-id');
+  if (!id) { id = nouvelIdProjet(); sessionStorage.setItem('go-fenetre-id', id); }
+  return id;
+})();
+const CLE = 'gros-oeuvre-fenetre:' + sessionFenetre;
+// Migration du dernier projet de l’ancienne version, sans le supprimer.
+try { if (!new URL(location.href).searchParams.has('nouvelle-fenetre') && !localStorage.getItem(CLE) && localStorage.getItem(CLE_ANCIENNE)) localStorage.setItem(CLE, localStorage.getItem(CLE_ANCIENNE)); } catch (e) {}
+
 let projetId = nouvelIdProjet();
 const CHAMPS_NERVURE = ['cc-nv-largeur','cc-nv-epaisseur','cc-nv-fer-nb','cc-nv-fer-nuance','cc-nv-fer-diam','cc-nv-cadre-esp','cc-nv-cadre-long','cc-nv-cadre-nuance','cc-nv-cadre-diam'];
 const CHAMPS = [...CHAMPS_TOITURE, 'sel-toiture', 'toi-methode', 'pp-l', 'pp-h', 'pp-j', 'pp-m', 'cc-h', 'cc-e', 'dal-etais-m2', 'cc-etais-m2', 'cc-nappe-L', 'cc-nappe-l', 'cc-nappe-esp-L', 'cc-nappe-esp-l', 'cc-nappe-crochet', 'cc-nappe-nuance', 'cc-nappe-diam', 'cc-nappe-epaisseur', ...CHAMPS_NERVURE, 'crep-epaisseur', 'crep-dosage', 'crep-dosage-sable', 'dos-c', 'dos-s', 'dos-g', 'dos-autre',
@@ -5401,6 +6354,63 @@ let saveTimer = null;
 let reinitialisationEnCours = false;
 let projetOuvert = false;
 
+// Un projet ouvert dans une fenêtre ne peut pas être modifié dans une autre.
+let projetVerrouille = null;
+const DUREE_VERROU = 120000;
+function lireVerrou(id) {
+  try { return JSON.parse(localStorage.getItem(PREFIXE_VERROU + id) || 'null'); } catch (_) { return null; }
+}
+function verrouAutreFenetre(id) {
+  const verrou = lireVerrou(id);
+  return !!(verrou && verrou.fenetre !== sessionFenetre && Date.now() - verrou.maj < DUREE_VERROU);
+}
+function obtenirVerrou(id) {
+  try {
+    if (verrouAutreFenetre(id)) return false;
+    localStorage.setItem(PREFIXE_VERROU + id, JSON.stringify({ fenetre: sessionFenetre, maj: Date.now() }));
+    if (lireVerrou(id)?.fenetre !== sessionFenetre) return false;
+    if (projetVerrouille && projetVerrouille !== id) libererVerrou();
+    projetVerrouille = id;
+    return true;
+  } catch (_) { return false; }
+}
+function conserverVerrou() {
+  if (projetVerrouille !== projetId) return obtenirVerrou(projetId);
+  try {
+    const verrou = lireVerrou(projetId);
+    if (verrou && verrou.fenetre !== sessionFenetre) return false;
+    localStorage.setItem(PREFIXE_VERROU + projetId, JSON.stringify({ fenetre: sessionFenetre, maj: Date.now() }));
+    return lireVerrou(projetId)?.fenetre === sessionFenetre;
+  } catch (_) { return false; }
+}
+function libererVerrou() {
+  try { if (projetVerrouille && lireVerrou(projetVerrouille)?.fenetre === sessionFenetre) localStorage.removeItem(PREFIXE_VERROU + projetVerrouille); } catch (_) {}
+  projetVerrouille = null;
+}
+setInterval(() => { if (projetVerrouille && !conserverVerrou() && projetOuvert) toast('Ce projet est utilisé dans une autre fenêtre : sauvegarde interrompue. Exportez votre travail.', 'err'); }, 15000);
+function nouvelleFenetre() {
+  if (projetOuvert && !sauver(false)) return;
+  const url = new URL(location.href);
+  url.searchParams.set('nouvelle-fenetre', nouvelIdProjet()); url.hash = '';
+  const fenetre = window.open(url.toString(), '_blank');
+  if (!fenetre) { alert('La nouvelle fenêtre a été bloquée. Autorisez les fenêtres de cette application.'); return; }
+  try { fenetre.opener = null; } catch (_) {}
+}
+function demanderNomProjet() {
+  $('nom-projet-enregistrement').value = $('dv-projet').value.trim();
+  $('modal-nom-projet').classList.add('open');
+  $('nom-projet-enregistrement').focus(); $('nom-projet-enregistrement').select();
+}
+function fermerNomProjet() { $('modal-nom-projet').classList.remove('open'); }
+function enregistrerNomProjet() {
+  const nom = $('nom-projet-enregistrement').value.trim();
+  if (!nom) { alert('Veuillez saisir un nom de projet.'); $('nom-projet-enregistrement').focus(); return; }
+  $('dv-projet').value = nom;
+  $('projet-nom-affiche').textContent = nom;
+  if (!sauver(false)) return;
+  fermerNomProjet();
+  toast('Projet enregistré dans l’application', 'ok');
+}
 function marquerModifie() {
   const s = $('save-state');
   if (!s) return;
@@ -5409,26 +6419,83 @@ function marquerModifie() {
   clearTimeout(saveTimer);
   saveTimer = setTimeout(sauver, 550);
 }
+function construireDonneesProjet() {
+  const champs = {};
+  CHAMPS.forEach(id => { const el = $(id); if (el) champs[id] = el.type === 'checkbox' ? el.checked : el.value; });
+  return { v: 2, projetId, maj: new Date().toISOString(), uid, murs, poteaux, amorces, poutres, chenages, mainsOeuvre, dalles, corps, corpsLattes, semelles, longrines, escalierPaliers, escalierVolets, moduleSemellesInitialise: true, moduleLongrinesInitialise: true, moduleChenagesInitialise: true, moduleAmorcesInitialise: true, moduleMainDoeuvreInitialise: true, moduleEscalierInitialise: true, crepMurs, crepDalles, crepValidation, validationsModules, etagesCustom, etagesOuverts, champs, devis };
+}
 function sauver(silencieux = true) {
   // Pendant une remise à zéro, aucune sauvegarde différée ou beforeunload ne doit restaurer l’ancien projet.
   if (reinitialisationEnCours || !projetOuvert) return;
   try {
-    const champs = {};
-    CHAMPS.forEach(id => { const el = $(id); if (el) champs[id] = el.type === 'checkbox' ? el.checked : el.value; });
-    const data = { v: 2, projetId, maj: new Date().toISOString(), uid, murs, poteaux, amorces, poutres, chenages, mainsOeuvre, dalles, corps, corpsLattes, semelles, longrines, escalierPaliers, escalierVolets, moduleSemellesInitialise: true, moduleLongrinesInitialise: true, moduleChenagesInitialise: true, moduleAmorcesInitialise: true, moduleMainDoeuvreInitialise: true, moduleEscalierInitialise: true, crepMurs, crepDalles, crepValidation, validationsModules, etagesCustom, etagesOuverts, champs, devis };
+    const data = construireDonneesProjet();
+    if (!conserverVerrou()) throw new Error('Projet ouvert dans une autre fenêtre');
+    if (!enregistrerRecent(data)) throw new Error('Stockage insuffisant');
     localStorage.setItem(CLE, JSON.stringify(data));
-    enregistrerRecent(data);
     const s = $('save-state');
     s.classList.remove('dirty');
     s.innerHTML = `<i class="fa-solid fa-circle-check"></i><span>Sauvegardé à ${new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}</span>`;
     return true;
-  } catch (e) { if (!silencieux) toast('Sauvegarde impossible (stockage indisponible)', 'err'); return false; }
+  } catch (e) { toast('Sauvegarde impossible : ' + (e.message || 'stockage indisponible'), 'err'); return false; }
 }
 
 /* ============================================================
    CONNEXION — ouverture de l'app par clic
    ============================================================ */
+let utilisateurAutorise = false, attenteConnexion = null;
+async function connecterUtilisateur(event) {
+  event.preventDefault(); if (!window.authApp) return;
+  const bouton = $('auth-connexion'); bouton.disabled = true; $('auth-message').textContent = 'Connexion en cours…';
+  try {
+    const reponse = await window.authApp.login($('auth-identifiant').value.trim(), $('auth-mot-de-passe').value);
+    $('auth-mot-de-passe').value = '';
+    if (!reponse.ok) { $('auth-message').textContent = reponse.error || 'Connexion refusée.'; return; }
+    utilisateurAutorise = true; $('auth-message').textContent = ''; $('auth-form').hidden = true;
+    $('infos-chantier').hidden = false; $('acces-accueil').hidden = false; $('btn-deconnexion').hidden = false;
+    if (attenteConnexion) { const resolve = attenteConnexion; attenteConnexion = null; resolve(); }
+    else ouvrirAccueil();
+  } catch (_) { $('auth-message').textContent = 'Service d’authentification indisponible.'; }
+  finally { bouton.disabled = false; }
+}
+function verrouillerInterface(message) {
+  if (projetOuvert) sauver();
+  utilisateurAutorise = false; projetOuvert = false;
+  document.body.classList.add('sans-projet'); document.body.style.overflow = 'hidden';
+  $('login-screen').classList.remove('login-hidden'); $('auth-form').hidden = false;
+  $('infos-chantier').hidden = true; $('acces-accueil').hidden = true;
+  $('auth-message').textContent = message || 'Connectez-vous pour continuer.';
+  document.querySelector('.sidebar').inert = true; document.querySelector('.barre-outils-projet').inert = true;
+}
+async function deconnecterUtilisateur() {
+  if (!window.authApp) return;
+  if (projetOuvert && !sauver(false)) return;
+  const result = await window.authApp.logout();
+  if (!result.ok) { alert(result.error); return; }
+  verrouillerInterface(result.revoked ? 'Vous êtes déconnecté.' : 'Session locale supprimée ; la révocation en ligne n’a pas pu être confirmée.');
+}
+if (window.authApp) window.authApp.onLogout(message => {
+  if (utilisateurAutorise) verrouillerInterface(message || 'La session a été fermée dans une autre fenêtre.');
+});
+async function preparerAuthentification() {
+  if (!window.authApp) { // Aperçu navigateur, non sécurisé et explicitement identifié.
+    utilisateurAutorise = true;
+    $('connexion-sous-titre').textContent = 'Aperçu local : authentification en ligne non disponible';
+    return;
+  }
+  $('infos-chantier').hidden = true; $('acces-accueil').hidden = true; $('auth-form').hidden = false;
+  $('auth-message').textContent = 'Vérification de la session…'; $('auth-connexion').disabled = true;
+  let r; try { r = await window.authApp.status(); } catch (_) { r = {ok:false,error:'Service d’authentification indisponible.'}; }
+  $('auth-connexion').disabled = false;
+  if (!r.ok) { $('auth-message').textContent = r.error; await new Promise(resolve => { attenteConnexion = resolve; }); }
+  else { utilisateurAutorise = true; $('auth-form').hidden = true; $('infos-chantier').hidden = false; $('acces-accueil').hidden = false; $('btn-deconnexion').hidden = false; }
+  setInterval(async () => {
+    if (!utilisateurAutorise) return;
+    try { const result = await window.authApp.status(); if (!result.ok) verrouillerInterface(result.error); }
+    catch (_) { verrouillerInterface('Vérification de session impossible.'); }
+  }, 60000);
+}
 function ouvrirAccueil() {
+  if (!utilisateurAutorise) return;
   $('login-screen').classList.add('login-hidden');
   document.body.style.overflow = '';
   appliquerTout();
@@ -5477,16 +6544,21 @@ async function exporterDepuisAccueil() {
 }
 function lireProjetsRecents() {
   try {
-    const liste = JSON.parse(localStorage.getItem(CLE_RECENTS) || '[]');
-    return Array.isArray(liste) ? liste.filter(p => p && p.v === 2 && typeof p.projetId === 'string') : [];
+    let anciens = [];
+    try { anciens = JSON.parse(localStorage.getItem(CLE_RECENTS) || '[]'); } catch (_) {}
+    const parId = new Map();
+    if (Array.isArray(anciens)) anciens.filter(p => p && p.v === 2 && typeof p.projetId === 'string').forEach(p => parId.set(p.projetId, p));
+    for (let i = 0; i < localStorage.length; i++) {
+      const cle = localStorage.key(i);
+      if (!cle || !cle.startsWith(PREFIXE_PROJET)) continue;
+      try { const p = JSON.parse(localStorage.getItem(cle)); if (p && p.v === 2 && typeof p.projetId === 'string') parId.set(p.projetId, p); } catch (_) {}
+    }
+    return [...parId.values()].sort((a,b) => String(b.maj || '').localeCompare(String(a.maj || '')));
   } catch (e) { return []; }
 }
 function enregistrerRecent(data) {
-  try {
-    const liste = [data, ...lireProjetsRecents().filter(p => p.projetId !== data.projetId)].slice(0, MAX_RECENTS);
-    localStorage.setItem(CLE_RECENTS, JSON.stringify(liste));
-    return true;
-  } catch (e) { return false; }
+  try { localStorage.setItem(PREFIXE_PROJET + data.projetId, JSON.stringify(data)); return true; }
+  catch (e) { return false; }
 }
 function archiverAvantRemplacement() {
   try {
@@ -5496,7 +6568,12 @@ function archiverAvantRemplacement() {
     const data = JSON.parse(raw);
     if (!data || data.v !== 2) throw new Error('Projet illisible');
     data.projetId = data.projetId || projetId;
-    if (!enregistrerRecent(data)) throw new Error('Stockage insuffisant');
+    const plusRecent = lireProjetsRecents().find(p => p.projetId === data.projetId);
+    // Ne jamais remplacer par une ancienne copie de fenêtre un projet modifié ailleurs.
+    if (!plusRecent || String(data.maj || '') > String(plusRecent.maj || '')) {
+      if (verrouAutreFenetre(data.projetId)) throw new Error('Projet déjà ouvert');
+      if (!enregistrerRecent(data)) throw new Error('Stockage insuffisant');
+    }
     return true;
   } catch (e) {
     alert('Impossible de conserver le projet actuel dans les récents. Exportez-le et libérez de l’espace avant de le remplacer.');
@@ -5515,8 +6592,8 @@ function rendreProjetsRecents() {
     }
   } catch (e) {}
   cible.textContent = '';
-  if (!liste.length) { const vide = document.createElement('p'); vide.className = 'recents-vide'; vide.textContent = 'Aucun projet récent.'; cible.appendChild(vide); return; }
-  liste.slice(0, MAX_RECENTS).forEach(p => {
+  if (!liste.length) { const vide = document.createElement('p'); vide.className = 'recents-vide'; vide.textContent = 'Aucun projet enregistré.'; cible.appendChild(vide); return; }
+  liste.forEach(p => {
     const bouton = document.createElement('button');
     bouton.type = 'button'; bouton.className = 'recent-projet';
     const ico = document.createElement('i'); ico.className = 'fa-solid fa-folder-open'; ico.setAttribute('aria-hidden', 'true');
@@ -5535,7 +6612,8 @@ function ouvrirProjetRecent(id) {
   try { courant = JSON.parse(localStorage.getItem(CLE) || 'null'); } catch (e) {}
   if (courant && (courant.projetId || projetId) === id) { accederApp(); return; }
   const data = lireProjetsRecents().find(p => p.projetId === id);
-  if (!data) { alert('Ce projet récent est introuvable.'); return; }
+  if (!data) { alert('Ce projet enregistré est introuvable.'); return; }
+  if (verrouAutreFenetre(id)) { alert('Ce projet est déjà ouvert dans une autre fenêtre. Fermez-le là-bas avant de l’ouvrir ici.'); return; }
   if (!confirmerRemplacement() || !archiverAvantRemplacement()) return;
   try {
     const ancien = localStorage.getItem(CLE);
@@ -5561,7 +6639,7 @@ async function nouveauProjet() {
   messageChargement('Création du nouveau projet…');
   await laisserAfficherChargement();
   try {
-    sessionStorage.setItem('go-ouverture-projet', JSON.stringify({ type: 'nouveau', entreprise: $('login-entreprise').value.trim(), projet: $('login-projet').value.trim() }));
+    sessionStorage.setItem('go-ouverture-projet', JSON.stringify({ type: 'nouveau', entreprise: projetOuvert ? '' : $('login-entreprise').value.trim(), projet: projetOuvert ? '' : $('login-projet').value.trim() }));
     reinitialisationEnCours = true;
     clearTimeout(saveTimer);
     localStorage.removeItem(CLE);
@@ -5575,9 +6653,14 @@ async function nouveauProjet() {
   }
 }
 function exporterProjet() {
-  if (projetOuvert && !sauver(false)) return false;
   let raw;
-  try { raw = localStorage.getItem(CLE); } catch (e) {}
+  if (projetOuvert && !sauver(false)) {
+    // Une fenêtre ayant perdu son verrou peut toujours exporter ses modifications en mémoire.
+    raw = JSON.stringify(construireDonneesProjet());
+    alert('La sauvegarde locale a échoué. Le fichier exporté contiendra le travail actuellement affiché.');
+  } else {
+    try { raw = localStorage.getItem(CLE); } catch (e) {}
+  }
   if (!raw) { alert('Aucun projet enregistré à exporter.'); return false; }
   const url = URL.createObjectURL(new Blob([raw], { type: 'application/json' }));
   const a = document.createElement('a');
@@ -5610,7 +6693,8 @@ async function importerProjet(input) {
     const ancien = localStorage.getItem(CLE);
     sessionStorage.setItem('go-import-sauvegarde', JSON.stringify({ ancien }));
     sessionStorage.setItem('go-ouverture-projet', JSON.stringify({ type: 'import' }));
-    localStorage.setItem(CLE, texte);
+    d.projetId = nouvelIdProjet(); // L’import crée une copie indépendante du projet existant.
+    localStorage.setItem(CLE, JSON.stringify(d));
     reinitialisationEnCours = true;
     clearTimeout(saveTimer);
     location.hash = '';
@@ -5623,6 +6707,18 @@ async function importerProjet(input) {
   }
 }
 function accederApp() {
+  if (!utilisateurAutorise) return false;
+  try {
+    const courant = JSON.parse(localStorage.getItem(CLE) || 'null');
+    const dernier = courant?.projetId && JSON.parse(localStorage.getItem(PREFIXE_PROJET + courant.projetId) || 'null');
+    if (!projetOuvert && dernier && String(dernier.maj || '') > String(courant.maj || '')) {
+      if (verrouAutreFenetre(courant.projetId)) { alert('Ce projet est déjà ouvert dans une autre fenêtre.'); return false; }
+      localStorage.setItem(CLE, JSON.stringify(dernier));
+      sessionStorage.setItem('go-ouverture-projet', JSON.stringify({ type: 'import' }));
+      reinitialisationEnCours = true; clearTimeout(saveTimer); location.reload(); return false;
+    }
+  } catch (_) {}
+  if (!obtenirVerrou(projetId)) { alert('Ce projet est déjà ouvert dans une autre fenêtre. Fermez-le là-bas avant de continuer.'); return false; }
   projetOuvert = true;
   document.body.classList.remove('sans-projet');
   $('login-screen').classList.add('login-hidden');
@@ -5634,6 +6730,7 @@ function accederApp() {
   toast('Chantier ouvert — bienvenue', 'ok', 'fa-hard-hat');
   sauver();
   afficherAccueilProjet(true);
+  return true;
 }
 function retourAccueil() {
   if (!sauver(false)) return;
@@ -5651,8 +6748,9 @@ function charger() {
   try { raw = localStorage.getItem(CLE); } catch (e) {}
   if (!raw) return false;
   try {
-    const d = JSON.parse(raw);
+    let d = JSON.parse(raw);
     if (!d || d.v !== 2) return false;
+    try { const latest = d.projetId && JSON.parse(localStorage.getItem(PREFIXE_PROJET + d.projetId) || 'null'); if (latest && String(latest.maj || '') > String(d.maj || '')) d = latest; } catch (_) {}
     projetId = typeof d.projetId === 'string' && d.projetId ? d.projetId : nouvelIdProjet();
     murs = (d.murs || []).map(o => ({
       ...o,
@@ -5840,6 +6938,7 @@ function reinitialiser() {
 }
 window.addEventListener('beforeunload', () => {
   if (!reinitialisationEnCours) sauver();
+  libererVerrou();
 });
 
 /* ============================================================
@@ -5862,11 +6961,14 @@ function appliquerTout() {
     if (t === 'dark') { document.documentElement.dataset.theme = 'dark'; }
   } catch (e) {}
   $('btn-theme').innerHTML = `<i class="fa-solid ${document.documentElement.dataset.theme === 'dark' ? 'fa-sun' : 'fa-moon'}"></i>`;
+  initialiserPreferences();
 
   // le body est verrouillé tant que l'écran de connexion est affiché
   document.body.style.overflow = 'hidden';
   document.querySelector('.sidebar').inert = true;
   document.querySelector('.barre-outils-projet').inert = true;
+
+  await preparerAuthentification();
 
   let ouverture = null;
   try {
@@ -5912,6 +7014,7 @@ function appliquerTout() {
   } else if (ouverture && ouverture.type === 'import' && !restaure) {
     alert('Le fichier projet ne peut pas être chargé. Il reste disponible pour export.');
   }
+  if (new URL(location.href).searchParams.has('nouvelle-fenetre') && !ouverture && !restaure) ouvrirAccueil();
   terminerChargement();
 })().catch(() => {
   terminerChargement();

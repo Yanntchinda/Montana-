@@ -4,7 +4,7 @@ Calculateur professionnel de gros œuvre et générateur de devis quantitatifs, 
 
 ## Fonctionnalités
 
-- Après l’écran de connexion au fond animé, accueil sans diaporama : nouveau projet, reprise du projet enregistré et ouverture d’un fichier projet JSON. La navigation latérale et les commandes du projet, affichées horizontalement sous l’en-tête, apparaissent après ouverture d’un projet ; l’espace « GROS ŒUVRE PRO » est distinct de l’accueil. Les 10 derniers projets sont conservés sur cet appareil et accessibles depuis la liste des projets récents ; utilisez **Exporter le projet** pour garder une copie indépendante ou le transférer. Les actions de l’accueil affichent un indicateur de chargement et les étapes en cours.
+- Après l’écran de connexion au fond animé, accueil sans diaporama : nouveau projet, reprise du projet enregistré et ouverture d’un fichier projet JSON. La navigation latérale et les commandes du projet, affichées horizontalement sous l’en-tête, apparaissent après ouverture d’un projet ; l’espace « GROS ŒUVRE PRO » est distinct de l’accueil. Les projets enregistrés sont conservés sur cet appareil et accessibles depuis la liste des projets enregistrés ; utilisez **Exporter le projet** pour garder une copie indépendante ou le transférer. Les actions de l’accueil affichent un indicateur de chargement et les étapes en cours.
 
 - Murs et parpaings, avec plusieurs portes et fenêtres de dimensions différentes sur un même mur.
 - Longrines avec volume de béton, fers longitudinaux, cadres et épingles en barres de 12 m.
@@ -160,3 +160,15 @@ Le sous-module **Nervures : béton et armatures** utilise le linéaire total dé
 Les fers longitudinaux sont estimés par linéaire total × nombre de fers par nervure. Pour les cadres, saisir l’espacement et la longueur développée d’un cadre, crochets compris : le nombre par nervure est ⌈longueur de nervure ÷ espacement⌉ + 1, calculé pour chaque panneau. Nuance et diamètre sont saisissables pour chaque type. Les métrages de même nuance et diamètre des nervures sont regroupés puis divisés par 12 m et arrondis au supérieur pour le devis. Béton et acier ne rejoignent le devis qu’après validation de la dalle à corps creux ; les parties non commencées restent facultatives.
 
 Ces estimations ne comprennent pas les recouvrements, ancrages ou pertes des barres longitudinales, ni l’optimisation du plan de coupe des cadres. La section et les armatures doivent être vérifiées par un professionnel qualifié.
+
+La barre de commandes du projet est organisée en quatre menus : **Fichier** (nouveau projet, nouvelle fenêtre, import, enregistrement nommé, accueil, devis et export), **Paramètres du devis**, **Options** (thème et réinitialisation) et **Aide**. L’état de la sauvegarde reste visible dans cette barre ; le bouton de navigation est placé sous cette barre sur les petits écrans.
+
+### Plusieurs projets et fenêtres
+
+Depuis **Fichier**, créez un projet, ouvrez une nouvelle fenêtre, importez un fichier JSON ou choisissez **Enregistrer le projet** pour saisir son nom. Les projets sont accessibles depuis l’accueil sur le même appareil et dans le même navigateur ou profil de l’application. L’import crée une copie indépendante ; les projets existants ne sont pas écrasés. L’enregistrement automatique continue et le stockage n’est plus limité à dix projets, mais reste soumis à la capacité disponible sur l’appareil.
+
+Chaque fenêtre possède son espace de travail ; on peut donc travailler sur plusieurs projets différents en parallèle. Pour éviter les écrasements, un même projet ne peut être modifié que dans une fenêtre à la fois. Fermez cette fenêtre avant de l’ouvrir ailleurs. Un verrou expiré peut être repris après une interruption ; si une ancienne fenêtre reprend ensuite, elle avertit que sa sauvegarde est interrompue. L’export JSON reste recommandé : le stockage local peut être effacé avec les données du navigateur, une désinstallation ou une panne.
+
+### Langue et couleurs
+
+Dans **Options**, choisissez le français ou l’anglais, une des neuf palettes (ambre, bleu, océan, émeraude, forêt, violet, rose, corail et ardoise) ainsi que le mode clair ou sombre. Ces préférences sont conservées sur l’appareil et appliquées aux fenêtres ouvertes ; elles ne modifient pas les noms de projets ni les données saisies. L’interface et les principales instructions sont traduites ; certains messages ou contenus techniques générés peuvent encore rester en français. Les noms, descriptions et autres données personnelles ne sont pas traduits automatiquement.

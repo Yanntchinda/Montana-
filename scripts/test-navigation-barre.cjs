@@ -1,0 +1,16 @@
+'use strict';
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+const html = fs.readFileSync('index.html', 'utf8');
+const header = html.slice(html.indexOf('<div class="main">'), html.indexOf('<div class="content">'));
+assert.match(header, /<nav class="barre-outils-projet no-print"[\s\S]*<\/nav>\s*<div class="barre-navigation no-print">\s*<button class="burger"/);
+assert.match(header, /aria-controls="navigation-projet" aria-expanded="false"/);
+assert.match(header, /barre-outils-projet[\s\S]*Télécharger le devis/);
+const source = html.slice(html.indexOf('function basculerNavigation()'), html.indexOf('// Les menus se ferment'));
+const classes = new Set(), attrs = {};
+const ctx = { document: { body: { classList: { toggle(c) { if (classes.has(c)) { classes.delete(c); return false; } classes.add(c); return true; }, remove(c) { classes.delete(c); } } }, querySelector() { return {setAttribute(k,v) { attrs[k] = v; }}; } } };
+vm.createContext(ctx); vm.runInContext(source, ctx);
+ctx.basculerNavigation(); assert.equal(attrs['aria-expanded'], 'true'); assert.equal(classes.has('nav-open'), true);
+ctx.fermerNavigation(); assert.equal(attrs['aria-expanded'], 'false'); assert.equal(classes.has('nav-open'), false);
+console.log('✓ navigation : bouton sous les commandes, ouverture et fermeture accessibles');

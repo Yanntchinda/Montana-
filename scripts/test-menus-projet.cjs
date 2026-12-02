@@ -1,0 +1,13 @@
+'use strict';
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const html = fs.readFileSync('index.html', 'utf8');
+const barre = html.slice(html.indexOf('<nav class="barre-outils-projet'), html.indexOf('</nav>', html.indexOf('<nav class="barre-outils-projet')));
+const menus = [...barre.matchAll(/<details class="menu-projet[^>]*">([\s\S]*?)<\/details>/g)].map(m => m[1]);
+assert.equal(menus.length, 4);
+assert.match(menus[0], /Fichier/); assert.match(menus[0], /telechargerDevis\(\)/); assert.match(menus[0], /exporterProjet\(\)/); assert.match(menus[0], /retourAccueil\(\)/); for (const action of ['nouveauProjet', 'nouvelleFenetre', 'choisirFichierProjet', 'demanderNomProjet']) assert.ok(menus[0].includes(action + '()'));
+assert.match(menus[1], /Paramètres du devis/); assert.match(menus[1], /aller\('devis'\)/);
+assert.match(menus[2], /Options/); assert.match(menus[2], /basculerTheme\(\)/); assert.match(menus[2], /demanderReset\(\)/);
+assert.match(menus[3], /Aide/); assert.match(menus[3], /Exporter le projet/);
+assert.match(barre, /id="save-state"/); assert.match(html, /event\.key !== 'Escape'/);
+console.log('✓ barre de projet : quatre menus et commandes classées');
